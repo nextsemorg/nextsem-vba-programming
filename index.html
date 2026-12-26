@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextSem VBA Programming • Offline BCA-2023 Studio</title>
+    <style>
+      :root {
+        --bg: #121214;
+        --panel: #1b1b1f;
+        --card: #222228;
+        --border: #32323a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #7719aa;
+        --accent-light: #c084fc;
+        --code-bg: #0d1117;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      aside {
+        width: 300px;
+        background: var(--panel);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .brand {
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .badge {
+        width: 32px; height: 32px; border-radius: 8px;
+        background: var(--accent); color: #fff; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .search-box {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .search-box input {
+        width: 100%; padding: 8px 10px; border-radius: 8px;
+        background: var(--card); border: 1px solid var(--border);
+        color: var(--text); outline: none; font-size: 13px;
+      }
+      .lesson-list {
+        flex: 1; overflow-y: auto; padding: 8px;
+        display: flex; flex-direction: column; gap: 4px;
+      }
+      .lesson-btn {
+        text-align: left; padding: 10px 12px; border-radius: 8px;
+        background: transparent; border: 1px solid transparent;
+        color: var(--muted); cursor: pointer; font-size: 13px;
+      }
+      .lesson-btn:hover { background: var(--card); color: var(--text); }
+      .lesson-btn.active {
+        background: rgba(119, 25, 170, 0.22);
+        border-color: rgba(192, 132, 252, 0.4);
+        color: #fff; font-weight: 600;
+      }
+      .lesson-phase { display: block; font-size: 10px; color: var(--accent-light); margin-bottom: 2px; }
+      main {
+        flex: 1; overflow-y: auto; padding: 28px 36px;
+      }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+      }
+      .pill {
+        display: inline-block; padding: 4px 10px; border-radius: 999px;
+        background: rgba(119, 25, 170, 0.25); color: var(--accent-light);
+        font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      }
+      h1 { margin: 8px 0 6px; font-size: 24px; }
+      .theory { color: #cbd5e1; line-height: 1.65; font-size: 14px; margin-bottom: 18px; }
+      .card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 16px; margin-bottom: 16px;
+      }
+      .card-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--muted);
+        text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      pre {
+        margin: 0; padding: 14px; border-radius: 8px;
+        background: var(--code-bg); border: 1px solid #262b36;
+        overflow-x: auto; font-family: "Fira Code", Consolas, monospace;
+        font-size: 13px; line-height: 1.55; color: #e2e8f0;
+      }
+      .btn {
+        padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--panel); color: var(--text); cursor: pointer;
+        font-size: 12px; font-weight: 600;
+      }
+      .btn:hover { background: #2d2d36; }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .steps label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 6px 0; cursor: pointer; font-size: 14px; color: #e2e8f0;
+      }
+      .output-box {
+        background: #0f172a; border: 1px dashed #38bdf8;
+        border-radius: 8px; padding: 12px; font-family: Consolas, monospace;
+        font-size: 13px; color: #7dd3fc; white-space: pre-wrap;
+      }
+      @media print {
+        aside, .no-print { display: none !important; }
+        body { background: #fff; color: #000; height: auto; overflow: visible; }
+        .card { border-color: #ccc; background: #fff; }
+        pre { background: #f8fafc; color: #000; border-color: #cbd5e1; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <div class="badge">NS</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;">VBA Offline Repo</div>
+          <div style="font-size:11px;color:#94a3b8;">BCA-2023 • LibreOffice First</div>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="search" type="text" placeholder="Search lessons or keywords..." />
+      </div>
+      <div id="lesson-list" class="lesson-list"></div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <span id="lesson-phase" class="pill"></span>
+          <h1 id="lesson-title"></h1>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px;">
+          <button class="btn" onclick="window.print()">Print Lesson</button>
+        </div>
+      </div>
+
+      <p id="lesson-theory" class="theory"></p>
+
+      <div class="card">
+        <div class="card-header">
+          <span>VBA / LibreOffice Basic Code</span>
+          <button id="copy-btn" class="btn btn-primary no-print">Copy Code</button>
+        </div>
+        <pre><code id="lesson-code"></code></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span>Expected Output</span></div>
+        <div id="lesson-output" class="output-box"></div>
+      </div>
+
+      <div class="card steps">
+        <div class="card-header"><span>Perform These Steps (Hands-On)</span></div>
+        <div id="lesson-steps"></div>
+      </div>
+    </main>
+
+    <script>
+      const LESSONS = [
+        {
+          id: "01",
+          phase: "Phase 1 • LibreOffice Writer",
+          title: "01. First Macro in LibreOffice Writer",
+          theory: "In LibreOffice Writer, you can automate text insertion and popups using LibreOffice Basic (compatible with VBA concepts). 'ThisComponent' refers to the active Writer document.",
+          code: `Sub HelloWriter()\n    Dim oDoc As Object\n    Dim oText As Object\n    Dim oCursor As Object\n\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oText.insertString(oCursor, "Hello BCA-2023! Welcome to VBA & LibreOffice Basic." & Chr(10), False)\n    MsgBox "Text inserted into LibreOffice Writer!", 64, "NextSem VBA"\nEnd Sub`,
+          output: `Document: "Hello BCA-2023! Welcome to VBA & LibreOffice Basic."\nPopup Dialog [NextSem VBA]: "Text inserted into LibreOffice Writer!"`,
+          steps: [
+            "Open LibreOffice Writer and create a new document.",
+            "Click Tools -> Macros -> Organize Macros -> Basic...",
+            "Select 'My Macros -> Standard -> Module1' and click Edit.",
+            "Paste the code above and press F5 to run it."
+          ]
+        },
+        {
+          id: "02",
+          phase: "Phase 2 • Core VBA / Basic",
+          title: "02. Variables, Data Types & InputBox",
+          theory: "Use 'Dim' to declare variables with explicit types (String, Integer, Double, Boolean). InputBox() reads user input as text, and Val() converts numeric strings into numbers.",
+          code: `Sub StudentDetails()\n    Dim studentName As String\n    Dim rollNo As Integer\n    Dim percentage As Double\n    Dim isPassed As Boolean\n\n    studentName = InputBox("Enter Student Name:", "BCA-2023 Entry", "Aashish")\n    rollNo = Val(InputBox("Enter Roll Number:", "BCA-2023 Entry", "101"))\n    percentage = 84.5\n    isPassed = (percentage >= 40)\n\n    MsgBox "Name: " & studentName & Chr(10) & _\n           "Roll No: " & rollNo & Chr(10) & _\n           "Percentage: " & percentage & "%" & Chr(10) & _\n           "Passed: " & isPassed, 64, "Student Result"\nEnd Sub`,
+          output: `Popup Dialog [Student Result]:\nName: Aashish\nRoll No: 101\nPercentage: 84.5%\nPassed: True`,
+          steps: [
+            "Open the Basic IDE in LibreOffice Writer.",
+            "Paste StudentDetails() and press F5.",
+            "Enter your own name and roll number in the InputBox prompts.",
+            "Verify the formatted MsgBox output."
+          ]
+        },
+        {
+          id: "03",
+          phase: "Phase 2 • Control Flow",
+          title: "03. If...ElseIf & Select Case",
+          theory: "Decision-making in VBA uses 'If...Then...ElseIf...Else...End If' for range checks and 'Select Case' for clean multi-branch matching.",
+          code: `Sub CalculateGrade()\n    Dim marks As Integer\n    Dim grade As String\n\n    marks = Val(InputBox("Enter Marks (0-100):", "Grade Calculator", "78"))\n\n    If marks >= 75 Then\n        grade = "Distinction (A+)"\n    ElseIf marks >= 60 Then\n        grade = "First Division (A)"\n    ElseIf marks >= 40 Then\n        grade = "Pass (B)"\n    Else\n        grade = "Needs Improvement (F)"\n    End If\n\n    MsgBox "Result: " & grade, 64, "Grade Calculator"\nEnd Sub`,
+          output: `Input: 78\nPopup Dialog [Grade Calculator]: "Result: Distinction (A+)"`,
+          steps: [
+            "Run CalculateGrade() with marks = 78, 65, 45, and 30.",
+            "Observe how ElseIf stops at the first matching condition."
+          ]
+        },
+        {
+          id: "04",
+          phase: "Phase 2 • Control Flow",
+          title: "04. Loops (For...Next) in Writer",
+          theory: "'For i = 1 To 10 ... Next i' repeats a block a fixed number of times. Here we generate a multiplication table directly inside a LibreOffice Writer document.",
+          code: `Sub PrintMultiplicationTable()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    Dim n As Integer, i As Integer\n\n    n = Val(InputBox("Enter a number:", "Table Generator", "5"))\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oText.insertString(oCursor, "--- Table of " & n & " ---" & Chr(10), False)\n    For i = 1 To 10\n        oText.insertString(oCursor, n & " x " & i & " = " & (n * i) & Chr(10), False)\n    Next i\nEnd Sub`,
+          output: `--- Table of 5 ---\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50`,
+          steps: [
+            "Create a blank Writer document.",
+            "Run PrintMultiplicationTable() and enter 5.",
+            "Check that all 10 lines appear cleanly in the document."
+          ]
+        },
+        {
+          id: "05",
+          phase: "Phase 2 • Procedures",
+          title: "05. Sub vs Function (ByVal & ByRef)",
+          theory: "A Sub performs an action without returning a value, whereas a Function returns a value by assigning to its own name. ByVal passes a copy; ByRef modifies the caller's variable.",
+          code: `Function SquareNumber(ByVal x As Double) As Double\n    SquareNumber = x * x\nEnd Function\n\nSub SwapValues(ByRef a As Integer, ByRef b As Integer)\n    Dim temp As Integer\n    temp = a: a = b: b = temp\nEnd Sub\n\nSub TestProcedures()\n    Dim p As Integer, q As Integer\n    p = 10: q = 25\n    Call SwapValues(p, q)\n    MsgBox "Square of 9 = " & SquareNumber(9) & Chr(10) & "After Swap: p=" & p & ", q=" & q, 64, "Procedures"\nEnd Sub`,
+          output: `Square of 9 = 81\nAfter Swap: p=25, q=10`,
+          steps: [
+            "Paste both SquareNumber, SwapValues, and TestProcedures.",
+            "Run TestProcedures() with F5."
+          ]
+        },
+        {
+          id: "06",
+          phase: "Phase 2 • Data Structures",
+          title: "06. Arrays & String Functions",
+          theory: "Split() breaks a comma-separated string into an array, Trim() removes extra spaces, UCase() converts to uppercase, and Len() returns character length.",
+          code: `Sub ArrayAndStringsDemo()\n    Dim students() As String\n    Dim i As Integer, report As String\n    students = Split(Trim("  aashish, manisha, murari, priya  "), ",")\n    For i = 0 To UBound(students)\n        report = report & (i + 1) & ". " & UCase(Trim(students(i))) & Chr(10)\n    Next i\n    MsgBox report, 64, "Arrays & Strings"\nEnd Sub`,
+          output: `1. AASHISH\n2. MANISHA\n3. MURARI\n4. PRIYA`,
+          steps: [
+            "Run ArrayAndStringsDemo() from the Basic IDE.",
+            "Try adding your own names to the comma-separated string."
+          ]
+        },
+        {
+          id: "07",
+          phase: "Phase 1 • LibreOffice Writer",
+          title: "07. Writer Formatting Automation",
+          theory: "You can style text programmatically in LibreOffice Writer using cursor properties: CharWeight (150=Bold, 100=Normal), CharHeight (pt), and CharColor (RGB).",
+          code: `Sub InsertFormattedHeading()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oCursor.CharWeight = 150\n    oCursor.CharHeight = 18\n    oCursor.CharColor = RGB(119, 25, 170)\n    oText.insertString(oCursor, "BCA-2023 Practical Assignment" & Chr(10), False)\n\n    oCursor.CharWeight = 100\n    oCursor.CharHeight = 12\n    oCursor.CharColor = RGB(20, 20, 20)\n    oText.insertString(oCursor, "Submitted using LibreOffice Writer Basic Macro." & Chr(10), False)\nEnd Sub`,
+          output: `[Purple 18pt Bold]: BCA-2023 Practical Assignment\n[Dark 12pt Normal]: Submitted using LibreOffice Writer Basic Macro.`,
+          steps: [
+            "Run InsertFormattedHeading() in an open Writer document.",
+            "Change RGB(119, 25, 170) to another color and run again."
+          ]
+        },
+        {
+          id: "08",
+          phase: "Phase 3 • Calc / Excel VBA",
+          title: "08. Calc & Excel Cells / Ranges",
+          theory: "In LibreOffice Calc, cells are addressed by 0-based (col, row) via getCellByPosition(col, row). In Microsoft Excel VBA, cells are addressed via Range('A1').Value.",
+          code: `Sub FillCalcCells()\n    Dim oSheet As Object\n    oSheet = ThisComponent.Sheets(0)\n    oSheet.getCellByPosition(0, 0).String = "Subject"\n    oSheet.getCellByPosition(1, 0).String = "Marks"\n    oSheet.getCellByPosition(0, 1).String = "VBA Programming"\n    oSheet.getCellByPosition(1, 1).Value = 95\n    MsgBox "Calc cells updated!", 64, "NextSem Calc"\nEnd Sub`,
+          output: `Cell A1: Subject | Cell B1: Marks\nCell A2: VBA Programming | Cell B2: 95`,
+          steps: [
+            "Open LibreOffice Calc (spreadsheet).",
+            "Paste FillCalcCells() in Basic IDE and press F5.",
+            "Verify A1:B2 are populated automatically."
+          ]
+        }
+      ];
+
+      let activeId = LESSONS[0].id;
+      const listEl = document.getElementById("lesson-list");
+      const searchEl = document.getElementById("search");
+
+      function renderList() {
+        const q = searchEl.value.trim().toLowerCase();
+        listEl.innerHTML = "";
+        LESSONS.filter(l => !q || l.title.toLowerCase().includes(q) || l.theory.toLowerCase().includes(q) || l.code.toLowerCase().includes(q))
+          .forEach(lesson => {
+            const btn = document.createElement("button");
+            btn.className = "lesson-btn" + (lesson.id === activeId ? " active" : "");
+            btn.innerHTML = `<span class="lesson-phase">${lesson.phase}</span>${lesson.title}`;
+            btn.onclick = () => { activeId = lesson.id; renderList(); renderLesson(); };
+            listEl.appendChild(btn);
+          });
+      }
+
+      function renderLesson() {
+        const lesson = LESSONS.find(l => l.id === activeId) || LESSONS[0];
+        document.getElementById("lesson-phase").textContent = lesson.phase;
+        document.getElementById("lesson-title").textContent = lesson.title;
+        document.getElementById("lesson-theory").textContent = lesson.theory;
+        document.getElementById("lesson-code").textContent = lesson.code;
+        document.getElementById("lesson-output").textContent = lesson.output;
+        const stepsEl = document.getElementById("lesson-steps");
+        stepsEl.innerHTML = "";
+        lesson.steps.forEach((step) => {
+          const lbl = document.createElement("label");
+          lbl.innerHTML = `<input type="checkbox" /> <span>${step}</span>`;
+          stepsEl.appendChild(lbl);
+        });
+      }
+
+      document.getElementById("copy-btn").onclick = async () => {
+        const lesson = LESSONS.find(l => l.id === activeId);
+        if (!lesson) return;
+        await navigator.clipboard.writeText(lesson.code);
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Code"), 1200);
+      };
+
+      searchEl.oninput = renderList;
+      renderList();
+      renderLesson();
+    </script>
+  </body>
+</html>
