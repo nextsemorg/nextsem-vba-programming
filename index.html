@@ -63,6 +63,7 @@
         text-align: left; padding: 10px 12px; border-radius: 8px;
         background: transparent; border: 1px solid transparent;
         color: var(--muted); cursor: pointer; font-size: 13px;
+        min-height: 44px;
       }
       .lesson-btn:hover { background: var(--card); color: var(--text); }
       .lesson-btn.active {
@@ -101,9 +102,9 @@
         font-size: 13px; line-height: 1.55; color: #e2e8f0;
       }
       .btn {
-        padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+        padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
         background: var(--panel); color: var(--text); cursor: pointer;
-        font-size: 12px; font-weight: 600;
+        font-size: 12px; font-weight: 600; min-height: 44px;
       }
       .btn:hover { background: #2d2d36; }
       .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -115,6 +116,11 @@
         background: #0f172a; border: 1px dashed #38bdf8;
         border-radius: 8px; padding: 12px; font-family: Consolas, monospace;
         font-size: 13px; color: #7dd3fc; white-space: pre-wrap;
+      }
+      @media (max-width: 768px) {
+        body { flex-direction: column; height: auto; overflow-y: auto; }
+        aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 42vh; }
+        main { padding: 18px 16px; overflow-y: visible; }
       }
       @media print {
         aside, .no-print { display: none !important; }
@@ -174,106 +180,210 @@
     <script>
       const LESSONS = [
         {
-          id: "01",
-          phase: "Phase 1 • LibreOffice Writer",
-          title: "01. First Macro in LibreOffice Writer",
-          theory: "In LibreOffice Writer, you can automate text insertion and popups using LibreOffice Basic (compatible with VBA concepts). 'ThisComponent' refers to the active Writer document.",
-          code: `Sub HelloWriter()\n    Dim oDoc As Object\n    Dim oText As Object\n    Dim oCursor As Object\n\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oText.insertString(oCursor, "Hello BCA-2023! Welcome to VBA & LibreOffice Basic." & Chr(10), False)\n    MsgBox "Text inserted into LibreOffice Writer!", 64, "NextSem VBA"\nEnd Sub`,
-          output: `Document: "Hello BCA-2023! Welcome to VBA & LibreOffice Basic."\nPopup Dialog [NextSem VBA]: "Text inserted into LibreOffice Writer!"`,
+          id: "00",
+          phase: "Phase 1 • Writer Reference (Start Here)",
+          title: "00. LibreOffice Writer Inbuilt Keywords",
+          theory: "Complete cheat sheet of LibreOffice Writer's inbuilt objects & keywords: ThisComponent, oDoc.Text, TextCursor, ViewCursor, CharWeight/CharHeight/CharColor, ParaAdjust, createReplaceDescriptor(), TextTable, WordCount, and storeAsURL().",
+          code: `' === CORE WRITER KEYWORDS ===\n' ThisComponent            -> Active Writer document\n' oDoc.Text / .String      -> Main text body / all text\n' createTextCursor()       -> Invisible editing cursor\n' gotoStart(False) / gotoEnd(False) -> Jump top / bottom\n' insertString(cur, s, False) -> Insert text safely\n' CurrentController.getViewCursor() -> Selected text\n' CharWeight (150=Bold), CharHeight, CharColor (RGB)\n' ParaAdjust (0=L,1=R,2=J,3=C), BreakType=4 (Page Break)\n' createReplaceDescriptor() / replaceAll() -> Find & Replace\n' createInstance("com.sun.star.text.TextTable") -> Table\n' WordCount / CharacterCount / storeAsURL(ConvertToURL(p), Array())\n\nSub ShowWriterKeywords()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n    oText.insertString(oCursor, "=== WRITER INBUILT KEYWORDS ===" & Chr(10), False)\n    oText.insertString(oCursor, "ThisComponent | oDoc.Text | createTextCursor() | insertString()" & Chr(10), False)\n    MsgBox "Writer Inbuilt Keywords inserted!", 64, "Lesson 00"\nEnd Sub`,
+          output: `Inserts the Writer Inbuilt Keywords list into your document + shows MsgBox.`,
           steps: [
-            "Open LibreOffice Writer and create a new document.",
-            "Click Tools -> Macros -> Organize Macros -> Basic...",
-            "Select 'My Macros -> Standard -> Module1' and click Edit.",
-            "Paste the code above and press F5 to run it."
+            "Open a blank LibreOffice Writer document.",
+            "Run ShowWriterKeywords() (Lesson00_WriterInbuiltKeywordsGuide) with F5.",
+            "Keep this list handy while practicing Lessons 01 to 11!"
+          ]
+        },
+        {
+          id: "01",
+          phase: "Phase 1 • Writer Basics (Super Easy)",
+          title: "01. Connect to Writer & Insert First Text",
+          theory: "Start here! 'ThisComponent' connects your macro to the open LibreOffice Writer document. Setting 'oDoc.Text.String' is the easiest way to put text into a blank Writer page.",
+          code: `Sub InsertFirstText()\n    Dim oDoc As Object\n\n    ' Connect oDoc to the active Writer window\n    oDoc = ThisComponent\n\n    ' Put simple text directly into the document body\n    oDoc.Text.String = "Hello BCA-2023! This is my first LibreOffice Writer macro."\n\n    MsgBox "Text inserted into Writer!", 64, "Lesson 01"\nEnd Sub`,
+          output: `Writer Page: Hello BCA-2023! This is my first LibreOffice Writer macro.\nPopup Dialog [Lesson 01]: "Text inserted into Writer!"`,
+          steps: [
+            "Open a blank LibreOffice Writer document.",
+            "Click Tools -> Macros -> Organize Macros -> Basic -> Edit.",
+            "Paste InsertFirstText() and press F5 to run."
           ]
         },
         {
           id: "02",
-          phase: "Phase 2 • Core VBA / Basic",
-          title: "02. Variables, Data Types & InputBox",
-          theory: "Use 'Dim' to declare variables with explicit types (String, Integer, Double, Boolean). InputBox() reads user input as text, and Val() converts numeric strings into numbers.",
-          code: `Sub StudentDetails()\n    Dim studentName As String\n    Dim rollNo As Integer\n    Dim percentage As Double\n    Dim isPassed As Boolean\n\n    studentName = InputBox("Enter Student Name:", "BCA-2023 Entry", "Aashish")\n    rollNo = Val(InputBox("Enter Roll Number:", "BCA-2023 Entry", "101"))\n    percentage = 84.5\n    isPassed = (percentage >= 40)\n\n    MsgBox "Name: " & studentName & Chr(10) & _\n           "Roll No: " & rollNo & Chr(10) & _\n           "Percentage: " & percentage & "%" & Chr(10) & _\n           "Passed: " & isPassed, 64, "Student Result"\nEnd Sub`,
-          output: `Popup Dialog [Student Result]:\nName: Aashish\nRoll No: 101\nPercentage: 84.5%\nPassed: True`,
+          phase: "Phase 1 • Writer Basics (Super Easy)",
+          title: "02. How to Read Text from Writer",
+          theory: "Just as setting 'oDoc.Text.String' writes text, reading 'oDoc.Text.String' into a String variable lets your macro read everything currently typed in the Writer document.",
+          code: `Sub ReadWriterText()\n    Dim oDoc As Object\n    Dim allText As String\n\n    oDoc = ThisComponent\n    ' Read the entire text of the Writer document\n    allText = oDoc.Text.String\n\n    If allText = "" Then\n        MsgBox "The Writer document is currently empty!", 48, "Read Writer"\n    Else\n        MsgBox "Text inside Writer:" & Chr(10) & Chr(10) & allText, 64, "Read Writer"\n    End If\nEnd Sub`,
+          output: `Popup Dialog [Read Writer]:\nText inside Writer:\n\n(Shows whatever you typed in Writer)`,
           steps: [
-            "Open the Basic IDE in LibreOffice Writer.",
-            "Paste StudentDetails() and press F5.",
-            "Enter your own name and roll number in the InputBox prompts.",
-            "Verify the formatted MsgBox output."
+            "Type any sentence inside LibreOffice Writer.",
+            "Paste ReadWriterText() in Basic IDE and press F5.",
+            "Try running it on an empty document too to see the empty check."
           ]
         },
         {
           id: "03",
-          phase: "Phase 2 • Control Flow",
-          title: "03. If...ElseIf & Select Case",
-          theory: "Decision-making in VBA uses 'If...Then...ElseIf...Else...End If' for range checks and 'Select Case' for clean multi-branch matching.",
-          code: `Sub CalculateGrade()\n    Dim marks As Integer\n    Dim grade As String\n\n    marks = Val(InputBox("Enter Marks (0-100):", "Grade Calculator", "78"))\n\n    If marks >= 75 Then\n        grade = "Distinction (A+)"\n    ElseIf marks >= 60 Then\n        grade = "First Division (A)"\n    ElseIf marks >= 40 Then\n        grade = "Pass (B)"\n    Else\n        grade = "Needs Improvement (F)"\n    End If\n\n    MsgBox "Result: " & grade, 64, "Grade Calculator"\nEnd Sub`,
-          output: `Input: 78\nPopup Dialog [Grade Calculator]: "Result: Distinction (A+)"`,
+          phase: "Phase 1 • Writer Basics (Easy)",
+          title: "03. Insert at Start or End (Keep Old Text)",
+          theory: "Setting oDoc.Text.String replaces old text. To KEEP existing text and insert new text at the top or bottom, create a TextCursor and use gotoStart(False) or gotoEnd(False) with insertString().",
+          code: `Sub InsertAtStartAndEnd()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n\n    ' Insert at the very TOP\n    oCursor.gotoStart(False)\n    oText.insertString(oCursor, "=== START OF DOCUMENT ===" & Chr(10), False)\n\n    ' Insert at the very BOTTOM\n    oCursor.gotoEnd(False)\n    oText.insertString(oCursor, Chr(10) & "=== END OF DOCUMENT ===", False)\nEnd Sub`,
+          output: `=== START OF DOCUMENT ===\n(Your existing text stays safe here)\n=== END OF DOCUMENT ===`,
           steps: [
-            "Run CalculateGrade() with marks = 78, 65, 45, and 30.",
-            "Observe how ElseIf stops at the first matching condition."
+            "Type a few words in Writer first.",
+            "Run InsertAtStartAndEnd() with F5.",
+            "Confirm your original text stayed intact between the two lines."
           ]
         },
         {
           id: "04",
-          phase: "Phase 2 • Control Flow",
-          title: "04. Loops (For...Next) in Writer",
-          theory: "'For i = 1 To 10 ... Next i' repeats a block a fixed number of times. Here we generate a multiplication table directly inside a LibreOffice Writer document.",
-          code: `Sub PrintMultiplicationTable()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    Dim n As Integer, i As Integer\n\n    n = Val(InputBox("Enter a number:", "Table Generator", "5"))\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oText.insertString(oCursor, "--- Table of " & n & " ---" & Chr(10), False)\n    For i = 1 To 10\n        oText.insertString(oCursor, n & " x " & i & " = " & (n * i) & Chr(10), False)\n    Next i\nEnd Sub`,
-          output: `--- Table of 5 ---\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50`,
+          phase: "Phase 1 • Writer Basics (Easy)",
+          title: "04. Insert New Lines & Paragraphs",
+          theory: "Use Chr(10) to add a new line after insertString(), or use ControlCharacter.PARAGRAPH_BREAK to insert an explicit paragraph break.",
+          code: `Sub InsertLinesAndParagraphs()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oText.insertString(oCursor, "Line 1: Welcome to NextSem VBA." & Chr(10), False)\n    oText.insertString(oCursor, "Line 2: Learning Writer Basic." & Chr(10), False)\n\n    oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)\n    oText.insertString(oCursor, "Paragraph 2: Started after a paragraph break!", False)\nEnd Sub`,
+          output: `Line 1: Welcome to NextSem VBA.\nLine 2: Learning Writer Basic.\n\nParagraph 2: Started after a paragraph break!`,
           steps: [
-            "Create a blank Writer document.",
-            "Run PrintMultiplicationTable() and enter 5.",
-            "Check that all 10 lines appear cleanly in the document."
+            "Open a blank Writer document.",
+            "Run InsertLinesAndParagraphs() with F5.",
+            "Notice how Chr(10) and PARAGRAPH_BREAK separate lines cleanly."
           ]
         },
         {
           id: "05",
-          phase: "Phase 2 • Procedures",
-          title: "05. Sub vs Function (ByVal & ByRef)",
-          theory: "A Sub performs an action without returning a value, whereas a Function returns a value by assigning to its own name. ByVal passes a copy; ByRef modifies the caller's variable.",
-          code: `Function SquareNumber(ByVal x As Double) As Double\n    SquareNumber = x * x\nEnd Function\n\nSub SwapValues(ByRef a As Integer, ByRef b As Integer)\n    Dim temp As Integer\n    temp = a: a = b: b = temp\nEnd Sub\n\nSub TestProcedures()\n    Dim p As Integer, q As Integer\n    p = 10: q = 25\n    Call SwapValues(p, q)\n    MsgBox "Square of 9 = " & SquareNumber(9) & Chr(10) & "After Swap: p=" & p & ", q=" & q, 64, "Procedures"\nEnd Sub`,
-          output: `Square of 9 = 81\nAfter Swap: p=25, q=10`,
+          phase: "Phase 1 • Writer Basics (Easy)",
+          title: "05. Read & Edit Selected Text (ViewCursor)",
+          theory: "CurrentController.getViewCursor() represents the visible cursor or highlighted selection on screen. Use getString() to read the selection and setString() to replace it.",
+          code: `Sub ReadAndEditSelection()\n    Dim oDoc As Object, oViewCursor As Object\n    Dim selectedText As String\n\n    oDoc = ThisComponent\n    oViewCursor = oDoc.CurrentController.getViewCursor()\n    selectedText = oViewCursor.getString()\n\n    If selectedText = "" Then\n        oViewCursor.setString("[Inserted Here] ")\n    Else\n        oViewCursor.setString("[" & UCase(selectedText) & "]")\n    End If\nEnd Sub`,
+          output: `If you highlighted "hello", it becomes: [HELLO]\nIf nothing was highlighted, it inserts: [Inserted Here]`,
           steps: [
-            "Paste both SquareNumber, SwapValues, and TestProcedures.",
-            "Run TestProcedures() with F5."
+            "Type a sentence in Writer and highlight one word with your mouse.",
+            "Run ReadAndEditSelection() with F5.",
+            "Verify only the highlighted word changed."
           ]
         },
         {
           id: "06",
-          phase: "Phase 2 • Data Structures",
-          title: "06. Arrays & String Functions",
-          theory: "Split() breaks a comma-separated string into an array, Trim() removes extra spaces, UCase() converts to uppercase, and Len() returns character length.",
-          code: `Sub ArrayAndStringsDemo()\n    Dim students() As String\n    Dim i As Integer, report As String\n    students = Split(Trim("  aashish, manisha, murari, priya  "), ",")\n    For i = 0 To UBound(students)\n        report = report & (i + 1) & ". " & UCase(Trim(students(i))) & Chr(10)\n    Next i\n    MsgBox report, 64, "Arrays & Strings"\nEnd Sub`,
-          output: `1. AASHISH\n2. MANISHA\n3. MURARI\n4. PRIYA`,
+          phase: "Phase 1 • Writer Basics (Easy)",
+          title: "06. Read Document Paragraph by Paragraph",
+          theory: "Use oDoc.Text.createEnumeration() to loop through a Writer document one paragraph at a time and read each paragraph's text with oPara.getString().",
+          code: `Sub ReadParagraphByParagraph()\n    Dim oDoc As Object, oEnum As Object, oPara As Object\n    Dim count As Integer, summary As String\n\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then\n            count = count + 1\n            summary = summary & "Para " & count & ": " & oPara.getString() & Chr(10)\n        End If\n    Wend\n    MsgBox summary, 64, "Paragraph Reader (" & count & " found)"\nEnd Sub`,
+          output: `Popup Dialog [Paragraph Reader (2 found)]:\nPara 1: First paragraph text\nPara 2: Second paragraph text`,
           steps: [
-            "Run ArrayAndStringsDemo() from the Basic IDE.",
-            "Try adding your own names to the comma-separated string."
+            "Type 2 or 3 separate paragraphs in Writer.",
+            "Run ReadParagraphByParagraph() with F5.",
+            "Verify each paragraph is numbered and shown in MsgBox."
           ]
         },
         {
           id: "07",
-          phase: "Phase 1 • LibreOffice Writer",
-          title: "07. Writer Formatting Automation",
-          theory: "You can style text programmatically in LibreOffice Writer using cursor properties: CharWeight (150=Bold, 100=Normal), CharHeight (pt), and CharColor (RGB).",
-          code: `Sub InsertFormattedHeading()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oCursor.CharWeight = 150\n    oCursor.CharHeight = 18\n    oCursor.CharColor = RGB(119, 25, 170)\n    oText.insertString(oCursor, "BCA-2023 Practical Assignment" & Chr(10), False)\n\n    oCursor.CharWeight = 100\n    oCursor.CharHeight = 12\n    oCursor.CharColor = RGB(20, 20, 20)\n    oText.insertString(oCursor, "Submitted using LibreOffice Writer Basic Macro." & Chr(10), False)\nEnd Sub`,
-          output: `[Purple 18pt Bold]: BCA-2023 Practical Assignment\n[Dark 12pt Normal]: Submitted using LibreOffice Writer Basic Macro.`,
+          phase: "Phase 1 • Writer Styling (Easy-Medium)",
+          title: "07. Bold, Font Size & Color in Writer",
+          theory: "Style text programmatically using cursor properties: CharWeight (150=Bold, 100=Normal), CharHeight (pt), and CharColor (RGB).",
+          code: `Sub FormatWriterText()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oCursor.CharWeight = 150\n    oCursor.CharHeight = 18\n    oCursor.CharColor = RGB(119, 25, 170)\n    oText.insertString(oCursor, "BCA-2023 Practical Assignment" & Chr(10), False)\n\n    oCursor.CharWeight = 100\n    oCursor.CharHeight = 12\n    oCursor.CharColor = RGB(30, 30, 30)\n    oText.insertString(oCursor, "Formatted automatically with LibreOffice Basic." & Chr(10), False)\nEnd Sub`,
+          output: `[Purple 18pt Bold]: BCA-2023 Practical Assignment\n[Dark 12pt Normal]: Formatted automatically with LibreOffice Basic.`,
           steps: [
-            "Run InsertFormattedHeading() in an open Writer document.",
+            "Run FormatWriterText() in an open Writer document.",
             "Change RGB(119, 25, 170) to another color and run again."
           ]
         },
         {
           id: "08",
-          phase: "Phase 3 • Calc / Excel VBA",
-          title: "08. Calc & Excel Cells / Ranges",
-          theory: "In LibreOffice Calc, cells are addressed by 0-based (col, row) via getCellByPosition(col, row). In Microsoft Excel VBA, cells are addressed via Range('A1').Value.",
-          code: `Sub FillCalcCells()\n    Dim oSheet As Object\n    oSheet = ThisComponent.Sheets(0)\n    oSheet.getCellByPosition(0, 0).String = "Subject"\n    oSheet.getCellByPosition(1, 0).String = "Marks"\n    oSheet.getCellByPosition(0, 1).String = "VBA Programming"\n    oSheet.getCellByPosition(1, 1).Value = 95\n    MsgBox "Calc cells updated!", 64, "NextSem Calc"\nEnd Sub`,
-          output: `Cell A1: Subject | Cell B1: Marks\nCell A2: VBA Programming | Cell B2: 95`,
+          phase: "Phase 1 • Writer Layout (Medium)",
+          title: "08. Paragraph Alignment, Spacing & Page Break",
+          theory: "Control paragraph layout using ParaAdjust (0=Left, 1=Right, 2=Justify, 3=Center), ParaBottomMargin (in 1/100 mm), and BreakType = 4 for a Page Break.",
+          code: `Sub FormatParagraphsAndPageBreak()\n    Dim oDoc As Object, oText As Object, oCursor As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oCursor.ParaAdjust = 3 ' Center\n    oCursor.CharWeight = 150\n    oCursor.CharHeight = 16\n    oCursor.ParaBottomMargin = 300\n    oText.insertString(oCursor, "NEXTSEM PRACTICAL REPORT" & Chr(10), False)\n\n    oCursor.ParaAdjust = 2 ' Justify\n    oCursor.CharWeight = 100\n    oCursor.CharHeight = 12\n    oText.insertString(oCursor, "Justified body paragraph." & Chr(10), False)\n\n    oCursor.BreakType = 4 ' Page Break\n    oCursor.ParaAdjust = 0\n    oText.insertString(oCursor, "Page 2: Continuation Section" & Chr(10), False)\nEnd Sub`,
+          output: `Page 1: Centered title + justified body\nPage 2: "Page 2: Continuation Section" on a new page`,
           steps: [
-            "Open LibreOffice Calc (spreadsheet).",
-            "Paste FillCalcCells() in Basic IDE and press F5.",
-            "Verify A1:B2 are populated automatically."
+            "Open a blank Writer document.",
+            "Run FormatParagraphsAndPageBreak() with F5.",
+            "Scroll down to confirm Page 2 starts on a new page."
           ]
+        },
+        {
+          id: "09",
+          phase: "Phase 1 • Writer Editing (Medium)",
+          title: "09. Find & Replace Text in Writer",
+          theory: "oDoc.createReplaceDescriptor() creates a search-and-replace object. Configure SearchString and ReplaceString, then call oDoc.replaceAll(oReplace).",
+          code: `Sub FindAndReplaceInWriter()\n    Dim oDoc As Object, oReplace As Object\n    Dim findWord As String, replaceWord As String, totalReplaced As Long\n\n    oDoc = ThisComponent\n    findWord = InputBox("Enter word to FIND:", "Writer Find & Replace", "BCA")\n    If findWord = "" Then Exit Sub\n    replaceWord = InputBox("Enter word to REPLACE with:", "Writer Find & Replace", "BCA-2023")\n\n    oReplace = oDoc.createReplaceDescriptor()\n    oReplace.SearchString = findWord\n    oReplace.ReplaceString = replaceWord\n    oReplace.SearchCaseSensitive = False\n\n    totalReplaced = oDoc.replaceAll(oReplace)\n    MsgBox "Replaced " & totalReplaced & " occurrence(s).", 64, "Lesson 09"\nEnd Sub`,
+          output: `All "BCA" matches become "BCA-2023"\nPopup Dialog [Lesson 09]: "Replaced 3 occurrence(s)."`,
+          steps: [
+            "Type a paragraph containing 'BCA' multiple times.",
+            "Run FindAndReplaceInWriter() and verify the match count."
+          ]
+        },
+        {
+          id: "10",
+          phase: "Phase 1 • Writer Editing (Medium)",
+          title: "10. Create & Fill a Table in Writer",
+          theory: "Create a Writer table via createInstance('com.sun.star.text.TextTable'), call initialize(rows, cols), insert it with insertTextContent(), and populate cells with getCellByName().",
+          code: `Sub CreateAndFillWriterTable()\n    Dim oDoc As Object, oText As Object, oCursor As Object, oTable As Object\n    oDoc = ThisComponent\n    oText = oDoc.Text\n    oCursor = oText.createTextCursor()\n    oCursor.gotoEnd(False)\n\n    oTable = oDoc.createInstance("com.sun.star.text.TextTable")\n    oTable.initialize(4, 3)\n    oText.insertTextContent(oCursor, oTable, False)\n\n    oTable.getCellByName("A1").setString("Roll No")\n    oTable.getCellByName("B1").setString("Student Name")\n    oTable.getCellByName("C1").setString("Marks")\n\n    oTable.getCellByName("A2").setString("101")\n    oTable.getCellByName("B2").setString("Aashish")\n    oTable.getCellByName("C2").setValue(92)\nEnd Sub`,
+          output: `Writer Table (4x3):\n| Roll No | Student Name | Marks |\n| 101     | Aashish      | 92    |`,
+          steps: [
+            "Open a blank Writer document.",
+            "Run CreateAndFillWriterTable() with F5."
+          ]
+        },
+        {
+          id: "11",
+          phase: "Phase 1 • Writer Files & Stats (Medium)",
+          title: "11. Count Words & Save Writer (.odt)",
+          theory: "Read built-in oDoc.WordCount & oDoc.CharacterCount, and save the edited Writer document using ConvertToURL() + oDoc.storeAsURL().",
+          code: `Sub CountStatsAndSaveWriter()\n    Dim oDoc As Object, oEnum As Object, oPara As Object\n    Dim paraCount As Integer, savePath As String\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then paraCount = paraCount + 1\n    Wend\n\n    MsgBox "Paragraphs: " & paraCount & Chr(10) & "Words: " & oDoc.WordCount & Chr(10) & "Characters: " & oDoc.CharacterCount, 64, "Writer Stats"\n    savePath = InputBox("Save copy to:", "Save .odt", "C:\\Users\\Public\\BCA-Writer-Edited.odt")\n    If Trim(savePath) <> "" Then oDoc.storeAsURL(ConvertToURL(savePath), Array())\nEnd Sub`,
+          output: `Paragraphs: 4 | Words: 32 | Characters: 198\nSaved to C:\\Users\\Public\\BCA-Writer-Edited.odt`,
+          steps: [
+            "Open any Writer document with text.",
+            "Run CountStatsAndSaveWriter() with F5."
+          ]
+        },
+        {
+          id: "12",
+          phase: "Phase 2 • Core VBA / Basic",
+          title: "12. Variables, Data Types & InputBox",
+          theory: "Use 'Dim' to declare variables (String, Integer, Double, Boolean). InputBox() reads user input as text, and Val() converts numeric strings into numbers.",
+          code: `Sub StudentDetails()\n    Dim studentName As String, rollNo As Integer, percentage As Double, isPassed As Boolean\n    studentName = InputBox("Enter Student Name:", "BCA-2023 Entry", "Aashish")\n    rollNo = Val(InputBox("Enter Roll Number:", "BCA-2023 Entry", "101"))\n    percentage = 84.5\n    isPassed = (percentage >= 40)\n    MsgBox "Name: " & studentName & Chr(10) & "Roll No: " & rollNo & Chr(10) & "Passed: " & isPassed, 64, "Student Result"\nEnd Sub`,
+          output: `Name: Aashish | Roll No: 101 | Passed: True`,
+          steps: ["Open Basic IDE, paste StudentDetails(), and press F5."]
+        },
+        {
+          id: "13",
+          phase: "Phase 2 • Control Flow",
+          title: "13. If...ElseIf & Select Case",
+          theory: "Decision-making in VBA uses 'If...Then...ElseIf...Else...End If' for range checks.",
+          code: `Sub CalculateGrade()\n    Dim marks As Integer, grade As String\n    marks = Val(InputBox("Enter Marks (0-100):", "Grade Calculator", "78"))\n    If marks >= 75 Then\n        grade = "Distinction (A+)"\n    ElseIf marks >= 60 Then\n        grade = "First Division (A)"\n    ElseIf marks >= 40 Then\n        grade = "Pass (B)"\n    Else\n        grade = "Needs Improvement (F)"\n    End If\n    MsgBox "Result: " & grade, 64, "Grade Calculator"\nEnd Sub`,
+          output: `Input: 78 -> Result: Distinction (A+)`,
+          steps: ["Run CalculateGrade() with marks = 78, 65, 45, and 30."]
+        },
+        {
+          id: "14",
+          phase: "Phase 2 • Control Flow",
+          title: "14. Loops (For...Next) in Writer",
+          theory: "'For i = 1 To 10 ... Next i' repeats a block a fixed number of times.",
+          code: `Sub PrintMultiplicationTable()\n    Dim oDoc As Object, oText As Object, oCursor As Object, n As Integer, i As Integer\n    n = Val(InputBox("Enter a number:", "Table Generator", "5"))\n    oDoc = ThisComponent: oText = oDoc.Text: oCursor = oText.createTextCursor(): oCursor.gotoEnd(False)\n    For i = 1 To 10\n        oText.insertString(oCursor, n & " x " & i & " = " & (n * i) & Chr(10), False)\n    Next i\nEnd Sub`,
+          output: `5 x 1 = 5 ... 5 x 10 = 50`,
+          steps: ["Create a blank Writer document and run PrintMultiplicationTable()."]
+        },
+        {
+          id: "15",
+          phase: "Phase 2 • Procedures",
+          title: "15. Sub vs Function (ByVal & ByRef)",
+          theory: "A Sub performs an action; a Function returns a value. ByVal passes a copy; ByRef modifies the caller's variable.",
+          code: `Function SquareNumber(ByVal x As Double) As Double\n    SquareNumber = x * x\nEnd Function\n\nSub TestProcedures()\n    MsgBox "Square of 9 = " & SquareNumber(9), 64, "Procedures"\nEnd Sub`,
+          output: `Square of 9 = 81`,
+          steps: ["Paste SquareNumber and TestProcedures, then press F5."]
+        },
+        {
+          id: "16",
+          phase: "Phase 2 • Data Structures",
+          title: "16. Arrays & String Functions",
+          theory: "Split() breaks a string into an array, Trim() removes spaces, and UCase() converts to uppercase.",
+          code: `Sub ArrayAndStringsDemo()\n    Dim students() As String, i As Integer, report As String\n    students = Split(Trim("  aashish, manisha, murari, priya  "), ",")\n    For i = 0 To UBound(students)\n        report = report & (i + 1) & ". " & UCase(Trim(students(i))) & Chr(10)\n    Next i\n    MsgBox report, 64, "Arrays & Strings"\nEnd Sub`,
+          output: `1. AASHISH\n2. MANISHA\n3. MURARI\n4. PRIYA`,
+          steps: ["Run ArrayAndStringsDemo() from the Basic IDE."]
+        },
+        {
+          id: "17",
+          phase: "Phase 3 • Calc / Excel VBA",
+          title: "17. Calc & Excel Cells / Ranges",
+          theory: "In LibreOffice Calc, cells are addressed by 0-based (col, row) via getCellByPosition(col, row).",
+          code: `Sub FillCalcCells()\n    Dim oSheet As Object\n    oSheet = ThisComponent.Sheets(0)\n    oSheet.getCellByPosition(0, 0).String = "Subject"\n    oSheet.getCellByPosition(1, 0).String = "Marks"\n    oSheet.getCellByPosition(0, 1).String = "VBA Programming"\n    oSheet.getCellByPosition(1, 1).Value = 95\n    MsgBox "Calc cells updated!", 64, "NextSem Calc"\nEnd Sub`,
+          output: `Cell A1: Subject | Cell B1: Marks | Cell A2: VBA Programming | Cell B2: 95`,
+          steps: ["Open LibreOffice Calc and run FillCalcCells()."]
         }
       ];
 
