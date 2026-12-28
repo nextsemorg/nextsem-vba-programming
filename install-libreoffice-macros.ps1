@@ -97,9 +97,11 @@ if ($Restart) {
         Stop-Process -Name soffice,soffice.bin -Force -ErrorAction SilentlyContinue
         Start-Sleep -Seconds 1
     }
+    $backupDir = Join-Path $env:APPDATA "LibreOffice\4\user\backup"
+    if (Test-Path $backupDir) { Remove-Item (Join-Path $backupDir "*.*") -Force -ErrorAction SilentlyContinue }
     if (Test-Path $exe) {
-        Start-Process $exe "--writer"
-        Write-Host "Restarted LibreOffice Writer with updated macros (window size preserved)!" -ForegroundColor Cyan
+        Start-Process $exe "--norestore --writer"
+        Write-Host "Restarted LibreOffice Writer cleanly (--norestore, window size preserved)!" -ForegroundColor Cyan
     }
 } elseif (Get-Process soffice* -ErrorAction SilentlyContinue) {
     Write-Host "NOTE: LibreOffice is running. Close & reopen Writer (or run with -Restart) to reload your edited macros." -ForegroundColor Yellow
