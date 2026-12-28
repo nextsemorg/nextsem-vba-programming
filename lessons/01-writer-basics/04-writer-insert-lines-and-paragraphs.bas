@@ -2,23 +2,26 @@
 ' Steps: Open a blank Writer document -> Run this macro (F5)
 
 Sub InsertLinesAndParagraphs()
-    Dim oDoc As Object
-    Dim oText As Object
-    Dim oCursor As Object
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
     oDoc = ThisComponent
     oText = oDoc.Text
     oCursor = oText.createTextCursor()
+    ' 1. Cursor ko end par le jao (False = bina select kiye move karo)
     oCursor.gotoEnd(False)
 
-    ' Chr(10) adds a new line / paragraph break after each sentence
+    ' 2. Chr(10) = New Line (Enter) character. "&" se text ke peeche new line judti hai.
+    '    False = insert karne ke baad text ko select mat rakho.
     oText.insertString(oCursor, "Line 1: Welcome to NextSem VBA." & Chr(10), False)
     oText.insertString(oCursor, "Line 2: We are learning LibreOffice Writer Basic." & Chr(10), False)
 
-    ' Use com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK for an explicit paragraph break
+    ' 3. insertControlCharacter(Kahan, KaunsaControlChar, SelectRakhnaHaiYaNahi)
+    '    - com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK = ek pakka Naya Paragraph start karta hai
+    '    - False = break ke baad select mat rakho
     oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)
     oText.insertString(oCursor, "Paragraph 2: Started after an explicit paragraph break!", False)
 
+    ' 4. MsgBox(Message, 64=InfoIcon, "PopupTitle")
     MsgBox "Inserted multiple lines and paragraphs!", 64, "Lesson 04"
 End Sub
 

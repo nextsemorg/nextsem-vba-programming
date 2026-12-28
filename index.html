@@ -212,7 +212,7 @@
           phase: "Phase 1 • Writer Basics (Super Easy)",
           title: "02. How to Read Text from Writer",
           theory: "Just as setting 'oDoc.Text.String' writes text, reading 'oDoc.Text.String' into a String variable lets your macro read everything currently typed in the Writer document.",
-          code: `Sub ReadWriterText()\n    Dim oDoc As Object\n    Dim allText As String\n\n    oDoc = ThisComponent\n    ' Read the entire text of the Writer document\n    allText = oDoc.Text.String\n\n    If allText = "" Then\n        MsgBox "The Writer document is currently empty!", 48, "Read Writer"\n    Else\n        MsgBox "Text inside Writer:" & Chr(10) & Chr(10) & allText, 64, "Read Writer"\n    End If\nEnd Sub`,
+          code: `Sub ReadWriterText()\n    Dim oDoc As Object, allText As String\n\n    oDoc = ThisComponent\n    ' Read the entire text of the Writer document\n    allText = oDoc.Text.String\n\n    If allText = "" Then\n        MsgBox "The Writer document is currently empty!", 48, "Read Writer"\n    Else\n        MsgBox "Text inside Writer:" & Chr(10) & Chr(10) & allText, 64, "Read Writer"\n    End If\nEnd Sub`,
           output: `Popup Dialog [Read Writer]:\nText inside Writer:\n\n(Shows whatever you typed in Writer)`,
           steps: [
             "Type any sentence inside LibreOffice Writer.",
@@ -251,7 +251,7 @@
           phase: "Phase 1 • Writer Basics (Easy)",
           title: "05. Read & Edit Selected Text (ViewCursor)",
           theory: "CurrentController.getViewCursor() represents the visible cursor or highlighted selection on screen. Use getString() to read the selection and setString() to replace it.",
-          code: `Sub ReadAndEditSelection()\n    Dim oDoc As Object, oViewCursor As Object\n    Dim selectedText As String\n\n    oDoc = ThisComponent\n    oViewCursor = oDoc.CurrentController.getViewCursor()\n    selectedText = oViewCursor.getString()\n\n    If selectedText = "" Then\n        oViewCursor.setString("[Inserted Here] ")\n    Else\n        oViewCursor.setString("[" & UCase(selectedText) & "]")\n    End If\nEnd Sub`,
+          code: `Sub ReadAndEditSelection()\n    Dim oDoc As Object, oViewCursor As Object, selectedText As String\n\n    oDoc = ThisComponent\n    oViewCursor = oDoc.CurrentController.getViewCursor()\n    selectedText = oViewCursor.getString()\n\n    If selectedText = "" Then\n        oViewCursor.setString("[Inserted Here] ")\n    Else\n        oViewCursor.setString("[" & UCase(selectedText) & "]")\n    End If\nEnd Sub`,
           output: `If you highlighted "hello", it becomes: [HELLO]\nIf nothing was highlighted, it inserts: [Inserted Here]`,
           steps: [
             "Type a sentence in Writer and highlight one word with your mouse.",
@@ -264,7 +264,7 @@
           phase: "Phase 1 • Writer Basics (Easy)",
           title: "06. Read Document Paragraph by Paragraph",
           theory: "Use oDoc.Text.createEnumeration() to loop through a Writer document one paragraph at a time and read each paragraph's text with oPara.getString().",
-          code: `Sub ReadParagraphByParagraph()\n    Dim oDoc As Object, oEnum As Object, oPara As Object\n    Dim count As Integer, summary As String\n\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then\n            count = count + 1\n            summary = summary & "Para " & count & ": " & oPara.getString() & Chr(10)\n        End If\n    Wend\n    MsgBox summary, 64, "Paragraph Reader (" & count & " found)"\nEnd Sub`,
+          code: `Sub ReadParagraphByParagraph()\n    Dim oDoc As Object, oEnum As Object, oPara As Object, count As Integer, summary As String\n\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then\n            count = count + 1\n            summary = summary & "Para " & count & ": " & oPara.getString() & Chr(10)\n        End If\n    Wend\n    MsgBox summary, 64, "Paragraph Reader (" & count & " found)"\nEnd Sub`,
           output: `Popup Dialog [Paragraph Reader (2 found)]:\nPara 1: First paragraph text\nPara 2: Second paragraph text`,
           steps: [
             "Type 2 or 3 separate paragraphs in Writer.",
@@ -302,7 +302,7 @@
           phase: "Phase 1 • Writer Editing (Medium)",
           title: "09. Find & Replace Text in Writer",
           theory: "oDoc.createReplaceDescriptor() creates a search-and-replace object. Configure SearchString and ReplaceString, then call oDoc.replaceAll(oReplace).",
-          code: `Sub FindAndReplaceInWriter()\n    Dim oDoc As Object, oReplace As Object\n    Dim findWord As String, replaceWord As String, totalReplaced As Long\n\n    oDoc = ThisComponent\n    findWord = InputBox("Enter word to FIND:", "Writer Find & Replace", "BCA")\n    If findWord = "" Then Exit Sub\n    replaceWord = InputBox("Enter word to REPLACE with:", "Writer Find & Replace", "BCA-2023")\n\n    oReplace = oDoc.createReplaceDescriptor()\n    oReplace.SearchString = findWord\n    oReplace.ReplaceString = replaceWord\n    oReplace.SearchCaseSensitive = False\n\n    totalReplaced = oDoc.replaceAll(oReplace)\n    MsgBox "Replaced " & totalReplaced & " occurrence(s).", 64, "Lesson 09"\nEnd Sub`,
+          code: `Sub FindAndReplaceInWriter()\n    Dim oDoc As Object, oReplace As Object, findWord As String, replaceWord As String, totalReplaced As Long\n\n    oDoc = ThisComponent\n    findWord = InputBox("Enter word to FIND:", "Writer Find & Replace", "BCA")\n    If findWord = "" Then Exit Sub\n    replaceWord = InputBox("Enter word to REPLACE with:", "Writer Find & Replace", "BCA-2023")\n\n    oReplace = oDoc.createReplaceDescriptor()\n    oReplace.SearchString = findWord\n    oReplace.ReplaceString = replaceWord\n    oReplace.SearchCaseSensitive = False\n\n    totalReplaced = oDoc.replaceAll(oReplace)\n    MsgBox "Replaced " & totalReplaced & " occurrence(s).", 64, "Lesson 09"\nEnd Sub`,
           output: `All "BCA" matches become "BCA-2023"\nPopup Dialog [Lesson 09]: "Replaced 3 occurrence(s)."`,
           steps: [
             "Type a paragraph containing 'BCA' multiple times.",
@@ -326,7 +326,7 @@
           phase: "Phase 1 • Writer Files & Stats (Medium)",
           title: "11. Count Words & Save Writer (.odt)",
           theory: "Read built-in oDoc.WordCount & oDoc.CharacterCount, and save the edited Writer document using ConvertToURL() + oDoc.storeAsURL().",
-          code: `Sub CountStatsAndSaveWriter()\n    Dim oDoc As Object, oEnum As Object, oPara As Object\n    Dim paraCount As Integer, savePath As String\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then paraCount = paraCount + 1\n    Wend\n\n    MsgBox "Paragraphs: " & paraCount & Chr(10) & "Words: " & oDoc.WordCount & Chr(10) & "Characters: " & oDoc.CharacterCount, 64, "Writer Stats"\n    savePath = InputBox("Save copy to:", "Save .odt", "C:\\Users\\Public\\BCA-Writer-Edited.odt")\n    If Trim(savePath) <> "" Then oDoc.storeAsURL(ConvertToURL(savePath), Array())\nEnd Sub`,
+          code: `Sub CountStatsAndSaveWriter()\n    Dim oDoc As Object, oEnum As Object, oPara As Object, paraCount As Integer, savePath As String\n    oDoc = ThisComponent\n    oEnum = oDoc.Text.createEnumeration()\n\n    While oEnum.hasMoreElements()\n        oPara = oEnum.nextElement()\n        If oPara.supportsService("com.sun.star.text.Paragraph") Then paraCount = paraCount + 1\n    Wend\n\n    MsgBox "Paragraphs: " & paraCount & Chr(10) & "Words: " & oDoc.WordCount & Chr(10) & "Characters: " & oDoc.CharacterCount, 64, "Writer Stats"\n    savePath = InputBox("Save copy to:", "Save .odt", "C:\\Users\\Public\\BCA-Writer-Edited.odt")\n    If Trim(savePath) <> "" Then oDoc.storeAsURL(ConvertToURL(savePath), Array())\nEnd Sub`,
           output: `Paragraphs: 4 | Words: 32 | Characters: 198\nSaved to C:\\Users\\Public\\BCA-Writer-Edited.odt`,
           steps: [
             "Open any Writer document with text.",
@@ -410,7 +410,7 @@
           phase: "Phase 2 • Writer Pro Automation",
           title: "20. Insert & Resize Images in Writer",
           theory: "Create a com.sun.star.text.TextGraphicObject, set GraphicURL via ConvertToURL(), set Width/Height in 1/100 mm, and insert it at the cursor.",
-          code: `Sub InsertWriterImage()\n    Dim oDoc As Object, oText As Object, oCur As Object, oImg As Object\n    Dim oSize As New com.sun.star.awt.Size\n    oDoc = ThisComponent : oText = oDoc.Text : oCur = oText.createTextCursor()\n    oImg = oDoc.createInstance("com.sun.star.text.TextGraphicObject")\n    oImg.GraphicURL = ConvertToURL("C:\\NextSem\\logo.png")\n    oSize.Width = 4000 : oSize.Height = 4000\n    oImg.setSize(oSize)\n    oText.insertTextContent(oCur, oImg, False)\nEnd Sub`,
+          code: `Sub InsertWriterImage()\n    Dim oDoc As Object, oText As Object, oCur As Object, oImg As Object, oSize As New com.sun.star.awt.Size\n    oDoc = ThisComponent : oText = oDoc.Text : oCur = oText.createTextCursor()\n    oImg = oDoc.createInstance("com.sun.star.text.TextGraphicObject")\n    oImg.GraphicURL = ConvertToURL("C:\\NextSem\\logo.png")\n    oSize.Width = 4000 : oSize.Height = 4000\n    oImg.setSize(oSize)\n    oText.insertTextContent(oCur, oImg, False)\nEnd Sub`,
           output: `Inserts logo.png (4 cm x 4 cm) cleanly into Writer.`,
           steps: ["Update the image path and press F5."]
         },
@@ -455,7 +455,7 @@
           phase: "Phase 2 • Writer Pro Automation",
           title: "25. Batch Process Folder of .odt Files",
           theory: "Use Dir(folderPath & '*.odt') with StarDesktop.loadComponentFromURL(..., Hidden=True) to open, stamp/edit, save, and close every document in a folder.",
-          code: `Sub BatchStampFolder()\n    Dim f As String, p As String, oDoc As Object, oCur As Object\n    Dim args(0) As New com.sun.star.beans.PropertyValue\n    args(0).Name = "Hidden" : args(0).Value = True\n    p = "C:\\NextSem\\docs\\" : f = Dir(p & "*.odt")\n    Do While f <> ""\n        oDoc = StarDesktop.loadComponentFromURL(ConvertToURL(p & f), "_blank", 0, args())\n        oCur = oDoc.Text.createTextCursor() : oCur.gotoEnd(False)\n        oDoc.Text.insertString(oCur, Chr(10) & "Verified by NextSem", False)\n        oDoc.store() : oDoc.close(True)\n        f = Dir()\n    Loop\nEnd Sub`,
+          code: `Sub BatchStampFolder()\n    Dim f As String, p As String, oDoc As Object, oCur As Object, args(0) As New com.sun.star.beans.PropertyValue\n    args(0).Name = "Hidden" : args(0).Value = True\n    p = "C:\\NextSem\\docs\\" : f = Dir(p & "*.odt")\n    Do While f <> ""\n        oDoc = StarDesktop.loadComponentFromURL(ConvertToURL(p & f), "_blank", 0, args())\n        oCur = oDoc.Text.createTextCursor() : oCur.gotoEnd(False)\n        oDoc.Text.insertString(oCur, Chr(10) & "Verified by NextSem", False)\n        oDoc.store() : oDoc.close(True)\n        f = Dir()\n    Loop\nEnd Sub`,
           output: `Automatically stamps and saves every .odt file in C:\\NextSem\\docs\\!`,
           steps: ["Put test .odt files in C:\\NextSem\\docs\\ and press F5."]
         }

@@ -13,8 +13,7 @@ End Sub
 
 
 Sub CharacterCertification()
-Dim Student, Grade As String
-Dim Marks As Integer
+Dim Student, Grade As String, Marks As Integer
 
 Student = InputBox("Enter your Name:")
 Marks = InputBox("Enter your Marks:")

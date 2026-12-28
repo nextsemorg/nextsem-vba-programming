@@ -1,8 +1,7 @@
 ' Lesson 18: LibreOffice Writer — Add Header, Footer & Page Number
 
 Sub AddHeaderFooterPageNumber()
-    Dim oDoc As Object, oStyles As Object, oPageStyle As Object
-    Dim oHeaderText As Object, oFooterText As Object, oPageNumField As Object
+    Dim oDoc As Object, oStyles As Object, oPageStyle As Object, oHeaderText As Object, oFooterText As Object, oPageNumField As Object
 
     oDoc = ThisComponent
     oStyles = oDoc.StyleFamilies.getByName("PageStyles")

@@ -1,9 +1,7 @@
 ' Lesson 04: Loops (For...Next & Do While) in LibreOffice Writer
 
 Sub PrintMultiplicationTable()
-    Dim oDoc As Object, oText As Object, oCursor As Object
-    Dim n As Integer, i As Integer
-    Dim lineText As String
+    Dim oDoc As Object, oText As Object, oCursor As Object, n As Integer, i As Integer, lineText As String
 
     n = Val(InputBox("Enter a number for table:", "Table Generator", "5"))
     oDoc = ThisComponent

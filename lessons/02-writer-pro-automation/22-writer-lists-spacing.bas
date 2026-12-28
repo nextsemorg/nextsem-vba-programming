@@ -1,8 +1,7 @@
 ' Lesson 22: LibreOffice Writer — Bullet Lists & Paragraph Spacing
 
 Sub CreateBulletList()
-    Dim oDoc As Object, oText As Object, oCursor As Object
-    Dim items As Variant, i As Integer
+    Dim oDoc As Object, oText As Object, oCursor As Object, items As Variant, i As Integer
 
     oDoc = ThisComponent
     oText = oDoc.Text

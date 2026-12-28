@@ -1,8 +1,7 @@
 ' Lesson 03: Conditional Statements (If...ElseIf & Select Case)
 
 Sub CalculateGrade()
-    Dim marks As Integer
-    Dim grade As String
+    Dim marks As Integer, grade As String
 
     marks = Val(InputBox("Enter Marks (0-100):", "Grade Calculator", "78"))
 

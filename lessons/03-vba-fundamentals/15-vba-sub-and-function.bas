@@ -12,8 +12,7 @@ Sub SwapValues(ByRef a As Integer, ByRef b As Integer)
 End Sub
 
 Sub TestProcedures()
-    Dim num As Double
-    Dim p As Integer, q As Integer
+    Dim num As Double, p As Integer, q As Integer
 
     num = 9
     p = 10: q = 25

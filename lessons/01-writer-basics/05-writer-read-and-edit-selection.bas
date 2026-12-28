@@ -4,8 +4,7 @@
 Sub ReadAndEditSelection()
     Dim oDoc As Object
     ' ViewCursor represents what the user's mouse/keyboard currently selected on screen
-    Dim oViewCursor As Object
-    Dim selectedText As String
+    Dim oViewCursor As Object, selectedText As String
 
     oDoc = ThisComponent
     oViewCursor = oDoc.CurrentController.getViewCursor()

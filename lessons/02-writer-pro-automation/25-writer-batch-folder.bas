@@ -1,9 +1,7 @@
 ' Lesson 25: LibreOffice Writer — Batch Stamp & Export All .odt Files in Folder
 
 Sub BatchStampFolder()
-    Dim folderPath As String, fileName As String
-    Dim oDoc As Object, oText As Object, oCur As Object
-    Dim loadArgs(0) As New com.sun.star.beans.PropertyValue
+    Dim folderPath As String, fileName As String, oDoc As Object, oText As Object, oCur As Object, loadArgs(0) As New com.sun.star.beans.PropertyValue
     loadArgs(0).Name = "Hidden"
     loadArgs(0).Value = True
 

@@ -2,11 +2,7 @@
 ' Steps: Open a Writer document with some text -> Run this macro (F5)
 
 Sub CountStatsAndSaveWriter()
-    Dim oDoc As Object
-    Dim oEnum As Object
-    Dim oPara As Object
-    Dim paraCount As Integer
-    Dim savePath As String
+    Dim oDoc As Object, oEnum As Object, oPara As Object, paraCount As Integer, savePath As String
 
     oDoc = ThisComponent
     oEnum = oDoc.Text.createEnumeration()

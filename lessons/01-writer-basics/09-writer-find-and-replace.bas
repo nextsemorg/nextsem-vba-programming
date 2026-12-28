@@ -2,11 +2,7 @@
 ' Steps: Type a paragraph containing "BCA" -> Run this macro (F5)
 
 Sub FindAndReplaceInWriter()
-    Dim oDoc As Object
-    Dim oReplace As Object
-    Dim findWord As String
-    Dim replaceWord As String
-    Dim totalReplaced As Long
+    Dim oDoc As Object, oReplace As Object, findWord As String, replaceWord As String, totalReplaced As Long
 
     oDoc = ThisComponent
     findWord = InputBox("Enter word to FIND:", "Writer Find & Replace", "BCA")

@@ -2,11 +2,7 @@
 ' Steps: Type 2 or 3 separate paragraphs in Writer -> Run this macro (F5)
 
 Sub ReadParagraphByParagraph()
-    Dim oDoc As Object
-    Dim oEnum As Object
-    Dim oPara As Object
-    Dim count As Integer
-    Dim summary As String
+    Dim oDoc As Object, oEnum As Object, oPara As Object, count As Integer, summary As String
 
     oDoc = ThisComponent
     ' createEnumeration lets us loop through every paragraph in the document

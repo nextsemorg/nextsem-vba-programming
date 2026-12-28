@@ -1,10 +1,7 @@
 ' Lesson 06: Arrays & String Functions (Split, Join, UCase, Trim, Len)
 
 Sub ArrayAndStringsDemo()
-    Dim rawNames As String
-    Dim students() As String
-    Dim i As Integer
-    Dim report As String
+    Dim rawNames As String, students() As String, i As Integer, report As String
 
     rawNames = "  aashish, manisha, murari, priya  "
     students = Split(Trim(rawNames), ",")

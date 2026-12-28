@@ -26,4 +26,13 @@ Sub CheckMyDoc()
 ' === YOUR PRACTICE TASK ===
 ' Write Sub CheckMyDoc() below: read ThisComponent.Text.String into myText,
 ' if empty show 'Please write something first!', else show 'You wrote: ' & myText.
-Dim Odoc
+Dim oDoc As Object
+oDoc = ThisComponent
+Dim myText As String
+myText = oDoc.text.String
+If myText = "" Then
+MsgBox "Please write something first!"
+Else
+MsgBox "You wrote: " & myText
+End If
+End Sub

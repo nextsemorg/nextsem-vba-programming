@@ -1,10 +1,7 @@
 ' Lesson 02: Variables, Data Types & InputBox
 
 Sub StudentDetails()
-    Dim studentName As String
-    Dim rollNo As Integer
-    Dim percentage As Double
-    Dim isPassed As Boolean
+    Dim studentName As String, rollNo As Integer, percentage As Double, isPassed As Boolean
 
     studentName = InputBox("Enter Student Name:", "BCA-2023 Entry", "Aashish")
     rollNo = Val(InputBox("Enter Roll Number:", "BCA-2023 Entry", "101"))

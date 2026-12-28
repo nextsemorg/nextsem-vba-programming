@@ -2,9 +2,7 @@
 ' Steps: Type a few words in Writer -> Run this macro (F5)
 
 Sub InsertAtStartAndEnd()
-    Dim oDoc As Object
-    Dim oText As Object
-    Dim oCursor As Object
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
     ' 1. Connect to the document and its main text area
     oDoc = ThisComponent
@@ -32,3 +30,24 @@ End Sub
 
 ' === YOUR PRACTICE TASK ===
 ' Write Sub AddHeaderFooterNote() below using createTextCursor(), gotoStart(False), gotoEnd(False) & insertString().
+Sub AddheaderFooterNote()
+Dim oDoc As Object, oText As Object, oCursor As Object
+ 
+ oDoc = thisComponent
+ oText = oDoc.Text
+ oCursor = oText.createTextCursor()
+
+ oCursor.gotoStart(false)
+ oText.insertString(oCursor , "=== this is my header note ===" & Chr(10) , false)
+
+ oCursor.gotoEnd(false)
+ oText.insertString(oCursor , Chr(10) & "=== this is end of my footer note ===" , false)
+
+ MsgBox "Added header and footer note without erasing existing text!" , 64, lesson3
+
+ End Sub
+
+
+
+
+

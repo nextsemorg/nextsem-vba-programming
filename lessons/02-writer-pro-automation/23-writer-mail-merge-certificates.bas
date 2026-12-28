@@ -1,8 +1,7 @@
 ' Lesson 23: LibreOffice Writer — Auto-Generate Personalized Certificates
 
 Sub GenerateCertificates()
-    Dim oDoc As Object, students As Variant, i As Integer
-    Dim sName As String, outPath As String
+    Dim oDoc As Object, students As Variant, i As Integer, sName As String, outPath As String
 
     oDoc = ThisComponent
     students = Array("Aashish", "Manisha", "Rohan")

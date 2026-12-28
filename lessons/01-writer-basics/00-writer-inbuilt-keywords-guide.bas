@@ -50,9 +50,7 @@
 ' ==============================================================================
 
 Sub ShowWriterKeywords()
-    Dim oDoc As Object
-    Dim oText As Object
-    Dim oCursor As Object
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
     oDoc = ThisComponent
     oText = oDoc.Text

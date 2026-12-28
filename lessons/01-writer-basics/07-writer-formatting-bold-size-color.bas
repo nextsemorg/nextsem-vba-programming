@@ -2,9 +2,7 @@
 ' Steps: Open a blank Writer document -> Run this macro (F5)
 
 Sub FormatWriterText()
-    Dim oDoc As Object
-    Dim oText As Object
-    Dim oCursor As Object
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
     oDoc = ThisComponent
     oText = oDoc.Text

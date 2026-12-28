@@ -1,8 +1,7 @@
 ' Lesson 20: LibreOffice Writer — Insert & Resize Image
 
 Sub InsertWriterImage()
-    Dim oDoc As Object, oText As Object, oCursor As Object, oGraphic As Object
-    Dim oSize As New com.sun.star.awt.Size
+    Dim oDoc As Object, oText As Object, oCursor As Object, oGraphic As Object, oSize As New com.sun.star.awt.Size
 
     oDoc = ThisComponent
     oText = oDoc.Text
