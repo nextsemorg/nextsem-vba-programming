@@ -88,7 +88,8 @@ $elementsXml
 Write-Host "Installed $($addedModules.Count) LibreOffice Basic modules into: $stdDir" -ForegroundColor Green
 if ($Restart) {
     $exe = (Get-Process soffice.bin -ErrorAction SilentlyContinue | Select-Object -First 1).Path
-    if (-not $exe) { $exe = "C:\Program Files\LibreOffice\program\soffice.bin" }
+    if ($exe) { $exe = $exe -replace 'soffice\.bin$', 'soffice.exe' }
+    if (-not $exe -or -not (Test-Path $exe)) { $exe = "C:\Program Files\LibreOffice\program\soffice.exe" }
     Stop-Process -Name soffice,soffice.bin -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
     if (Test-Path $exe) {
