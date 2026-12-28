@@ -54,7 +54,7 @@ if (Test-Path $xlbPath) {
 }
 
 $addedModules = [System.Collections.Generic.List[string]]::new()
-$basFiles = Get-ChildItem $lessonsDir -Filter "*.bas" | Sort-Object Name
+$basFiles = Get-ChildItem $lessonsDir -Recurse -Filter "*.bas" | Where-Object { $_.BaseName -match '^\d{2}-' } | Sort-Object Name
 
 foreach ($file in $basFiles) {
     $modName = ConvertTo-ModuleName -BaseName $file.BaseName
