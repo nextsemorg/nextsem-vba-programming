@@ -2,6 +2,7 @@
 ' Steps: Open a blank Writer document -> Run this macro (F5)
 
 Sub InsertLinesAndParagraphs()
+    ' Tip: VBA/Basic mein har variable ke saath As Type likhna zaroori hai (sirf end mein likhne se pehle variables Variant ban jate hain)
     Dim oDoc As Object, oText As Object, oCursor As Object
 
     oDoc = ThisComponent
