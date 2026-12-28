@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete Roadmap • NextSem VBA & LibreOffice Writer</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #8b5cf6;
+        --ok: #10b981;
+      }
+      [data-theme="light"] {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #7c3aed;
+        --ok: #059669;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--panel); border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+      .badge {
+        width: 34px; height: 34px; border-radius: 9px;
+        background: var(--accent); color: #fff; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .btn {
+        padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--panel); color: var(--text); cursor: pointer;
+        font-size: 13px; font-weight: 600; min-height: 44px; text-decoration: none;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+      .hero {
+        background: var(--card); border: 1px solid var(--border);
+        border-left: 4px solid var(--ok);
+        border-radius: 14px; padding: 18px; margin-bottom: 18px;
+      }
+      .hero h1 { margin: 0 0 6px; font-size: 22px; }
+      .hero p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+      .phase-card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      }
+      .phase-title {
+        font-size: 12px; font-weight: 800; color: var(--accent);
+        text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+      }
+      .grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 8px;
+      }
+      .item {
+        display: flex; flex-direction: column; gap: 3px;
+        padding: 12px; border-radius: 10px;
+        background: var(--bg); border: 1px solid var(--border);
+        text-decoration: none; color: var(--text);
+        min-height: 44px; transition: border-color 0.15s ease;
+      }
+      .item:hover { border-color: var(--accent); }
+      .item-num { font-size: 11px; font-weight: 800; color: var(--ok); }
+      .item-title { font-size: 13.5px; font-weight: 700; }
+      .item-desc { font-size: 11.5px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/index.html?lesson=01">
+        <div class="badge">NS</div>
+        <div>
+          <div style="font-weight:800;font-size:15px;">NextSem VBA Roadmap</div>
+          <div style="font-size:11px;color:var(--muted);">Start to End • 26 Lessons</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn btn-primary" href="/index.html?lesson=01">▶ Start Lesson 01</a>
+        <button id="theme-btn" class="btn" onclick="toggleTheme()">☀️</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="hero">
+        <h1>Complete LibreOffice Writer &amp; VBA Roadmap (00 → 25)</h1>
+        <p>Start from <strong>Lesson 01</strong> and master every LibreOffice Writer automation skill — text, cursors, formatting, tables, headers/footers, images, bookmarks, PDF export, mail-merge certificates, batch folders, plus Core VBA &amp; Calc!</p>
+      </div>
+
+      <div id="roadmap-root"></div>
+    </div>
+
+    <script>
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = cur === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("vba_theme", next);
+        document.getElementById("theme-btn").textContent = next === "light" ? "🌙" : "☀️";
+      }
+      (function () {
+        const t = localStorage.getItem("vba_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("theme-btn").textContent = t === "light" ? "🌙" : "☀️";
+      })();
+
+      const PHASES = [
+        {
+          title: "Phase 1 • LibreOffice Writer Core (Lessons 01–11 + 00 Cheat Sheet)",
+          items: [
+            ["01", "Connect to Writer & Insert First Text", "ThisComponent & oDoc.Text.String"],
+            ["02", "Read Document Text", "Read Writer content into String variable"],
+            ["03", "Insert at Start & End Safely", "TextCursor, gotoStart & gotoEnd"],
+            ["04", "Insert Lines & Paragraphs", "Chr(10) & PARAGRAPH_BREAK"],
+            ["05", "Read & Edit Selected Text", "CurrentController.getViewCursor()"],
+            ["06", "Loop Through All Paragraphs", "createEnumeration() paragraph loop"],
+            ["07", "Formatting: Bold, Size & RGB Color", "CharWeight, CharHeight, CharColor"],
+            ["08", "Alignment, Spacing & Page Break", "ParaAdjust, ParaBottomMargin, BreakType"],
+            ["09", "Find & Replace All Words", "createReplaceDescriptor() & replaceAll()"],
+            ["10", "Insert & Edit Tables", "TextTable rows, columns & cell text"],
+            ["11", "Word Count & Save .odt File", "WordCount & storeAsURL()"],
+            ["00", "Reference: Writer Inbuilt Keywords", "Complete cheat sheet of Writer APIs"]
+          ]
+        },
+        {
+          title: "Phase 2 • LibreOffice Writer Pro & Full Automation (Lessons 18–25)",
+          items: [
+            ["18", "Headers, Footers & Page Numbers", "PageStyles, HeaderIsOn, TextField.PageNumber"],
+            ["19", "Page Setup (A4, Margins & Landscape)", "Left/Right/Top/BottomMargin & IsLandscape"],
+            ["20", "Insert & Resize Images", "TextGraphicObject, GraphicURL & Size"],
+            ["21", "Bookmarks & Clickable Hyperlinks", "HyperLinkURL & text.Bookmark"],
+            ["22", "Bullet Lists & Paragraph Spacing", "NumberingStyleName & list loops"],
+            ["23", "Auto-Generate Personalized Certificates", "Mail-merge loop saving multiple .odt files"],
+            ["24", "Export Writer Directly to PDF", "storeToURL with writer_pdf_Export"],
+            ["25", "Batch Process Folder of .odt Files", "Dir() loop + hidden load + auto-stamp"]
+          ]
+        },
+        {
+          title: "Phase 3 • Core VBA / Basic Programming (Lessons 12–16)",
+          items: [
+            ["12", "Variables, Data Types & InputBox", "String, Integer, Double, Boolean"],
+            ["13", "If / Else & Select Case", "Decision making in VBA"],
+            ["14", "For & Do While Loops", "Repeating tasks automatically"],
+            ["15", "Sub & Function Procedures", "Reusable code blocks & return values"],
+            ["16", "Arrays & String Functions", "UCase, LCase, Trim, Split & Arrays"]
+          ]
+        },
+        {
+          title: "Phase 4 • Calc / Excel Automation (Lesson 17)",
+          items: [
+            ["17", "Calc & Excel Cells / Ranges", "Sheets(0), getCellByPosition & Range()"]
+          ]
+        }
+      ];
+
+      const root = document.getElementById("roadmap-root");
+      PHASES.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "phase-card";
+        card.innerHTML = `<div class="phase-title">${p.title}</div><div class="grid">${
+          p.items.map(([id, title, desc]) =>
+            `<a class="item" href="/index.html?lesson=${id}">
+              <span class="item-num">LESSON ${id}</span>
+              <span class="item-title">${title}</span>
+              <span class="item-desc">${desc}</span>
+            </a>`
+          ).join("")
+        }</div>`;
+        root.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

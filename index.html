@@ -6,15 +6,28 @@
     <title>NextSem VBA Programming • Offline BCA-2023 Studio</title>
     <style>
       :root {
-        --bg: #121214;
-        --panel: #1b1b1f;
-        --card: #222228;
-        --border: #32323a;
-        --text: #f1f5f9;
+        --bg: #0f172a;
+        --panel: #111827;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
         --muted: #94a3b8;
-        --accent: #7719aa;
-        --accent-light: #c084fc;
-        --code-bg: #0d1117;
+        --accent: #8b5cf6;
+        --accent-light: #c4b5fd;
+        --ok: #10b981;
+        --code-bg: #0b1120;
+      }
+      [data-theme="light"] {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #7c3aed;
+        --accent-light: #6d28d9;
+        --ok: #059669;
+        --code-bg: #0f172a;
       }
       * { box-sizing: border-box; }
       body {
@@ -22,146 +35,130 @@
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
         background: var(--bg);
         color: var(--text);
-        display: flex;
-        height: 100vh;
-        overflow: hidden;
+        min-height: 100vh;
       }
-      aside {
-        width: 300px;
-        background: var(--panel);
-        border-right: 1px solid var(--border);
-        display: flex;
-        flex-direction: column;
-        flex-shrink: 0;
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--panel); border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
       }
-      .brand {
-        padding: 16px;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
+      .brand { display: flex; align-items: center; gap: 10px; }
       .badge {
-        width: 32px; height: 32px; border-radius: 8px;
+        width: 34px; height: 34px; border-radius: 9px;
         background: var(--accent); color: #fff; font-weight: 800;
         display: flex; align-items: center; justify-content: center;
       }
-      .search-box {
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--border);
+      .container {
+        max-width: 780px; margin: 0 auto; padding: 20px 16px 40px;
       }
-      .search-box input {
-        width: 100%; padding: 8px 10px; border-radius: 8px;
-        background: var(--card); border: 1px solid var(--border);
-        color: var(--text); outline: none; font-size: 13px;
+      .drawer {
+        display: none; background: var(--panel); border: 1px solid var(--border);
+        border-radius: 14px; padding: 12px; margin-bottom: 16px;
+      }
+      .drawer.open { display: block; }
+      .drawer input {
+        width: 100%; padding: 10px 12px; border-radius: 10px;
+        background: var(--bg); border: 1px solid var(--border);
+        color: var(--text); outline: none; font-size: 13.5px; margin-bottom: 10px;
       }
       .lesson-list {
-        flex: 1; overflow-y: auto; padding: 8px;
-        display: flex; flex-direction: column; gap: 4px;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 6px; max-height: 300px; overflow-y: auto;
       }
       .lesson-btn {
-        text-align: left; padding: 10px 12px; border-radius: 8px;
-        background: transparent; border: 1px solid transparent;
-        color: var(--muted); cursor: pointer; font-size: 13px;
-        min-height: 44px;
+        text-align: left; padding: 10px 12px; border-radius: 10px;
+        background: var(--bg); border: 1px solid var(--border);
+        color: var(--muted); cursor: pointer; font-size: 13px; min-height: 44px;
       }
-      .lesson-btn:hover { background: var(--card); color: var(--text); }
+      .lesson-btn:hover { border-color: var(--accent); color: var(--text); }
       .lesson-btn.active {
-        background: rgba(119, 25, 170, 0.22);
-        border-color: rgba(192, 132, 252, 0.4);
-        color: #fff; font-weight: 600;
+        background: rgba(139, 92, 246, 0.18);
+        border-color: var(--accent); color: var(--text); font-weight: 700;
       }
       .lesson-phase { display: block; font-size: 10px; color: var(--accent-light); margin-bottom: 2px; }
-      main {
-        flex: 1; overflow-y: auto; padding: 28px 36px;
-      }
-      .topbar {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
-      }
       .pill {
         display: inline-block; padding: 4px 10px; border-radius: 999px;
-        background: rgba(119, 25, 170, 0.25); color: var(--accent-light);
-        font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+        background: rgba(139, 92, 246, 0.18); color: var(--accent-light);
+        font-size: 11px; font-weight: 700;
       }
-      h1 { margin: 8px 0 6px; font-size: 24px; }
-      .theory { color: #cbd5e1; line-height: 1.65; font-size: 14px; margin-bottom: 18px; }
+      h1 { margin: 8px 0 6px; font-size: 22px; line-height: 1.25; }
+      .theory { color: var(--muted); line-height: 1.6; font-size: 14.5px; margin: 0; }
       .card {
         background: var(--card); border: 1px solid var(--border);
-        border-radius: 12px; padding: 16px; margin-bottom: 16px;
+        border-radius: 14px; padding: 16px; margin-bottom: 14px;
       }
       .card-header {
         display: flex; align-items: center; justify-content: space-between;
-        margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--muted);
+        margin-bottom: 10px; font-size: 11.5px; font-weight: 700; color: var(--muted);
         text-transform: uppercase; letter-spacing: 0.05em;
       }
       pre {
-        margin: 0; padding: 14px; border-radius: 8px;
+        margin: 0; padding: 14px; border-radius: 10px;
         background: var(--code-bg); border: 1px solid #262b36;
-        overflow-x: auto; font-family: "Fira Code", Consolas, monospace;
+        white-space: pre-wrap; overflow-wrap: anywhere;
+        font-family: "Fira Code", Consolas, monospace;
         font-size: 13px; line-height: 1.55; color: #e2e8f0;
       }
       .btn {
-        padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+        padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
         background: var(--panel); color: var(--text); cursor: pointer;
-        font-size: 12px; font-weight: 600; min-height: 44px;
+        font-size: 13px; font-weight: 600; min-height: 44px;
       }
-      .btn:hover { background: #2d2d36; }
+      .btn:hover { border-color: var(--accent); }
       .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
       .steps label {
         display: flex; align-items: flex-start; gap: 10px;
-        padding: 6px 0; cursor: pointer; font-size: 14px; color: #e2e8f0;
+        padding: 6px 0; cursor: pointer; font-size: 14px; color: var(--text);
       }
       .output-box {
         background: #0f172a; border: 1px dashed #38bdf8;
-        border-radius: 8px; padding: 12px; font-family: Consolas, monospace;
+        border-radius: 10px; padding: 12px; font-family: Consolas, monospace;
         font-size: 13px; color: #7dd3fc; white-space: pre-wrap;
       }
-      @media (max-width: 768px) {
-        body { flex-direction: column; height: auto; overflow-y: auto; }
-        aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 42vh; }
-        main { padding: 18px 16px; overflow-y: visible; }
+      .nav-footer {
+        display: flex; justify-content: space-between; gap: 10px; margin-top: 8px;
       }
       @media print {
-        aside, .no-print { display: none !important; }
-        body { background: #fff; color: #000; height: auto; overflow: visible; }
+        header, .drawer, .nav-footer, .no-print { display: none !important; }
+        body { background: #fff; color: #000; }
         .card { border-color: #ccc; background: #fff; }
-        pre { background: #f8fafc; color: #000; border-color: #cbd5e1; }
       }
     </style>
   </head>
   <body>
-    <aside>
+    <header class="no-print">
       <div class="brand">
         <div class="badge">NS</div>
         <div>
-          <div style="font-weight:700;font-size:14px;">VBA Offline Repo</div>
-          <div style="font-size:11px;color:#94a3b8;">BCA-2023 • LibreOffice First</div>
+          <div style="font-weight:800;font-size:15px;">NextSem VBA</div>
+          <div style="font-size:11px;color:var(--muted);">Simple Offline Lessons</div>
         </div>
       </div>
-      <div class="search-box">
-        <input id="search" type="text" placeholder="Search lessons or keywords..." />
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn" href="/roadmap.html" style="text-decoration:none;display:inline-flex;align-items:center;">🗺️ Roadmap</a>
+        <button id="toggle-lessons-btn" class="btn" onclick="document.getElementById('lessons-drawer').classList.toggle('open')">☰ All Lessons</button>
+        <button id="theme-btn" class="btn" onclick="toggleTheme()">☀️</button>
       </div>
-      <div id="lesson-list" class="lesson-list"></div>
-    </aside>
+    </header>
 
-    <main>
-      <div class="topbar">
-        <div>
-          <span id="lesson-phase" class="pill"></span>
-          <h1 id="lesson-title"></h1>
-        </div>
-        <div class="no-print" style="display:flex;gap:8px;">
-          <button class="btn" onclick="window.print()">Print Lesson</button>
-        </div>
+    <div class="container">
+      <div id="lessons-drawer" class="drawer no-print">
+        <input id="search" type="text" placeholder="Search lessons (e.g. Writer, Loop, MsgBox)..." />
+        <div id="lesson-list" class="lesson-list"></div>
       </div>
 
-      <p id="lesson-theory" class="theory"></p>
+      <div class="card">
+        <span id="lesson-phase" class="pill"></span>
+        <h1 id="lesson-title"></h1>
+        <p id="lesson-theory" class="theory"></p>
+      </div>
 
       <div class="card">
         <div class="card-header">
           <span>VBA / LibreOffice Basic Code</span>
-          <button id="copy-btn" class="btn btn-primary no-print">Copy Code</button>
+          <button id="copy-btn" class="btn btn-primary no-print" style="min-height:36px;padding:6px 12px;font-size:12px;">Copy Code</button>
         </div>
         <pre><code id="lesson-code"></code></pre>
       </div>
@@ -172,10 +169,15 @@
       </div>
 
       <div class="card steps">
-        <div class="card-header"><span>Perform These Steps (Hands-On)</span></div>
+        <div class="card-header"><span>Try It in 3 Easy Steps</span></div>
         <div id="lesson-steps"></div>
       </div>
-    </main>
+
+      <div class="nav-footer no-print">
+        <button id="prev-btn" class="btn" onclick="shiftLesson(-1)">← Previous</button>
+        <button id="next-btn" class="btn btn-ok" onclick="shiftLesson(1)">Next Lesson →</button>
+      </div>
+    </div>
 
     <script>
       const LESSONS = [
@@ -384,12 +386,107 @@
           code: `Sub FillCalcCells()\n    Dim oSheet As Object\n    oSheet = ThisComponent.Sheets(0)\n    oSheet.getCellByPosition(0, 0).String = "Subject"\n    oSheet.getCellByPosition(1, 0).String = "Marks"\n    oSheet.getCellByPosition(0, 1).String = "VBA Programming"\n    oSheet.getCellByPosition(1, 1).Value = 95\n    MsgBox "Calc cells updated!", 64, "NextSem Calc"\nEnd Sub`,
           output: `Cell A1: Subject | Cell B1: Marks | Cell A2: VBA Programming | Cell B2: 95`,
           steps: ["Open LibreOffice Calc and run FillCalcCells()."]
+        },
+        {
+          id: "18",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "18. Headers, Footers & Page Numbers",
+          theory: "Use PageStyles ('Standard') to turn on HeaderIsOn and FooterIsOn, and insert a live PageNumber field into the footer.",
+          code: `Sub AddHeaderFooterPageNumber()\n    Dim oDoc As Object, oPageStyle As Object, oFooter As Object, oNum As Object\n    oDoc = ThisComponent\n    oPageStyle = oDoc.StyleFamilies.getByName("PageStyles").getByName("Standard")\n    oPageStyle.HeaderIsOn = True\n    oPageStyle.FooterIsOn = True\n    oPageStyle.HeaderText.String = "NextSem BCA-2023 • Writer Automation"\n    oFooter = oPageStyle.FooterText\n    oFooter.String = "Page "\n    oNum = oDoc.createInstance("com.sun.star.text.TextField.PageNumber")\n    oFooter.insertTextContent(oFooter.End, oNum, False)\nEnd Sub`,
+          output: `Header & Footer enabled with live Page 1, 2, 3... numbering.`,
+          steps: ["Open a Writer doc, paste AddHeaderFooterPageNumber() and press F5."]
+        },
+        {
+          id: "19",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "19. Page Setup (A4, Margins & Landscape)",
+          theory: "Control page margins (in 1/100 mm, so 2000 = 2 cm) and switch between Portrait and Landscape A4 programmatically.",
+          code: `Sub SetA4MarginsAndOrientation()\n    Dim oPageStyle As Object\n    oPageStyle = ThisComponent.StyleFamilies.getByName("PageStyles").getByName("Standard")\n    oPageStyle.LeftMargin = 2000\n    oPageStyle.RightMargin = 2000\n    oPageStyle.IsLandscape = True\n    oPageStyle.Width = 29700\n    oPageStyle.Height = 21000\nEnd Sub`,
+          output: `Writer page switches to A4 Landscape with 2 cm margins.`,
+          steps: ["Run SetA4MarginsAndOrientation() on any Writer document."]
+        },
+        {
+          id: "20",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "20. Insert & Resize Images in Writer",
+          theory: "Create a com.sun.star.text.TextGraphicObject, set GraphicURL via ConvertToURL(), set Width/Height in 1/100 mm, and insert it at the cursor.",
+          code: `Sub InsertWriterImage()\n    Dim oDoc As Object, oText As Object, oCur As Object, oImg As Object\n    Dim oSize As New com.sun.star.awt.Size\n    oDoc = ThisComponent : oText = oDoc.Text : oCur = oText.createTextCursor()\n    oImg = oDoc.createInstance("com.sun.star.text.TextGraphicObject")\n    oImg.GraphicURL = ConvertToURL("C:\\NextSem\\logo.png")\n    oSize.Width = 4000 : oSize.Height = 4000\n    oImg.setSize(oSize)\n    oText.insertTextContent(oCur, oImg, False)\nEnd Sub`,
+          output: `Inserts logo.png (4 cm x 4 cm) cleanly into Writer.`,
+          steps: ["Update the image path and press F5."]
+        },
+        {
+          id: "21",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "21. Bookmarks & Clickable Hyperlinks",
+          theory: "Set oCursor.HyperLinkURL to insert clickable links, and insert com.sun.star.text.Bookmark objects for instant navigation.",
+          code: `Sub AddBookmarkAndHyperlink()\n    Dim oDoc As Object, oText As Object, oCur As Object, oBm As Object\n    oDoc = ThisComponent : oText = oDoc.Text : oCur = oText.createTextCursor()\n    oCur.HyperLinkURL = "https://ai.nextsem.online"\n    oText.insertString(oCur, "Visit NextSem AI Portal" & Chr(10), False)\n    oCur.HyperLinkURL = ""\n    oBm = oDoc.createInstance("com.sun.star.text.Bookmark")\n    oBm.Name = "SectionOne"\n    oText.insertTextContent(oCur, oBm, False)\nEnd Sub`,
+          output: `Clickable link + Bookmark 'SectionOne' added.`,
+          steps: ["Run AddBookmarkAndHyperlink() and Ctrl+Click the link in Writer."]
+        },
+        {
+          id: "22",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "22. Bullet Lists & Paragraph Spacing",
+          theory: "Apply NumberingStyleName = 'List 1' and ParaBottomMargin in a loop to turn any array of items into a clean bullet list.",
+          code: `Sub CreateBulletList()\n    Dim oText As Object, oCur As Object, items As Variant, i As Integer\n    oText = ThisComponent.Text : oCur = oText.createTextCursor()\n    items = Array("Learn Writer Macros", "Build Auto Reports", "Export to PDF")\n    For i = LBound(items) To UBound(items)\n        oCur.NumberingStyleName = "List 1"\n        oText.insertString(oCur, items(i), False)\n        oText.insertControlCharacter(oCur, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)\n    Next i\nEnd Sub`,
+          output: `• Learn Writer Macros\n• Build Auto Reports\n• Export to PDF`,
+          steps: ["Run CreateBulletList() on a blank Writer page."]
+        },
+        {
+          id: "23",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "23. Auto-Generate Personalized Certificates",
+          theory: "Loop through a list of student names and call storeToURL() to auto-generate personalized .odt certificates in seconds.",
+          code: `Sub GenerateCertificates()\n    Dim students As Variant, i As Integer, sName As String\n    students = Array("Aashish", "Manisha", "Rohan")\n    For i = LBound(students) To UBound(students)\n        sName = students(i)\n        ThisComponent.Text.String = "CERTIFICATE" & Chr(10) & "Awarded to: " & sName\n        ThisComponent.storeToURL(ConvertToURL("C:\\NextSem\\cert_" & sName & ".odt"), Array())\n    Next i\nEnd Sub`,
+          output: `Saves cert_Aashish.odt, cert_Manisha.odt, cert_Rohan.odt automatically!`,
+          steps: ["Create C:\\NextSem folder and run GenerateCertificates()."]
+        },
+        {
+          id: "24",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "24. Export Writer Directly to PDF",
+          theory: "Use storeToURL() with FilterName = 'writer_pdf_Export' to export any Writer document to PDF in one click.",
+          code: `Sub ExportWriterToPDF()\n    Dim props(0) As New com.sun.star.beans.PropertyValue\n    props(0).Name = "FilterName"\n    props(0).Value = "writer_pdf_Export"\n    ThisComponent.storeToURL(ConvertToURL("C:\\NextSem\\output_report.pdf"), props())\n    MsgBox "Exported PDF!", 64, "Lesson 24"\nEnd Sub`,
+          output: `Creates C:\\NextSem\\output_report.pdf directly from Writer!`,
+          steps: ["Type content in Writer, create C:\\NextSem, and press F5."]
+        },
+        {
+          id: "25",
+          phase: "Phase 2 • Writer Pro Automation",
+          title: "25. Batch Process Folder of .odt Files",
+          theory: "Use Dir(folderPath & '*.odt') with StarDesktop.loadComponentFromURL(..., Hidden=True) to open, stamp/edit, save, and close every document in a folder.",
+          code: `Sub BatchStampFolder()\n    Dim f As String, p As String, oDoc As Object, oCur As Object\n    Dim args(0) As New com.sun.star.beans.PropertyValue\n    args(0).Name = "Hidden" : args(0).Value = True\n    p = "C:\\NextSem\\docs\\" : f = Dir(p & "*.odt")\n    Do While f <> ""\n        oDoc = StarDesktop.loadComponentFromURL(ConvertToURL(p & f), "_blank", 0, args())\n        oCur = oDoc.Text.createTextCursor() : oCur.gotoEnd(False)\n        oDoc.Text.insertString(oCur, Chr(10) & "Verified by NextSem", False)\n        oDoc.store() : oDoc.close(True)\n        f = Dir()\n    Loop\nEnd Sub`,
+          output: `Automatically stamps and saves every .odt file in C:\\NextSem\\docs\\!`,
+          steps: ["Put test .odt files in C:\\NextSem\\docs\\ and press F5."]
         }
       ];
 
-      let activeId = LESSONS[0].id;
+      const urlLesson = new URLSearchParams(window.location.search).get("lesson");
+      let activeId = (urlLesson && LESSONS.some(l => l.id === urlLesson)) ? urlLesson : "01";
       const listEl = document.getElementById("lesson-list");
       const searchEl = document.getElementById("search");
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = cur === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("vba_theme", next);
+        document.getElementById("theme-btn").textContent = next === "light" ? "🌙" : "☀️";
+      }
+      (function initTheme() {
+        const t = localStorage.getItem("vba_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("theme-btn").textContent = t === "light" ? "🌙" : "☀️";
+      })();
+
+      function shiftLesson(delta) {
+        const idx = LESSONS.findIndex(l => l.id === activeId);
+        const nxt = (idx + delta + LESSONS.length) % LESSONS.length;
+        activeId = LESSONS[nxt].id;
+        renderList();
+        renderLesson();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
       function renderList() {
         const q = searchEl.value.trim().toLowerCase();
@@ -399,7 +496,12 @@
             const btn = document.createElement("button");
             btn.className = "lesson-btn" + (lesson.id === activeId ? " active" : "");
             btn.innerHTML = `<span class="lesson-phase">${lesson.phase}</span>${lesson.title}`;
-            btn.onclick = () => { activeId = lesson.id; renderList(); renderLesson(); };
+            btn.onclick = () => {
+              activeId = lesson.id;
+              document.getElementById("lessons-drawer").classList.remove("open");
+              renderList();
+              renderLesson();
+            };
             listEl.appendChild(btn);
           });
       }
