@@ -29,3 +29,6 @@ Sub CountStatsAndSaveWriter()
         MsgBox "Saved successfully to:" & Chr(10) & savePath, 64, "Saved"
     End If
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub SaveWithWordCount() below displaying WordCount and saving to C:\NextSem\my_doc.odt.

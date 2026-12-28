@@ -17,3 +17,6 @@ Sub PrintMultiplicationTable()
         oText.insertString(oCursor, lineText, False)
     Next i
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub PrintTableOf5() below using a For loop from 1 to 10.

@@ -18,3 +18,6 @@ Sub SetA4MarginsAndOrientation()
 
     MsgBox "Page set to A4 Landscape with clean margins!", 64, "Lesson 19"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub SetPortraitMargins() below setting 2500 (2.5 cm) margins and IsLandscape=False.

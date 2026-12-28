@@ -23,3 +23,6 @@ Sub InsertAtStartAndEnd()
 
     MsgBox "Added text at start and end without erasing existing text!", 64, "Lesson 03"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub AddHeaderFooterNote() below using createTextCursor(), gotoStart(False), gotoEnd(False) & insertString().

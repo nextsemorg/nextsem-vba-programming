@@ -18,3 +18,6 @@ End Sub
 '     Range("A2").Value = "VBA Programming"
 '     Range("B2").Value = 95
 ' End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub FillMyMarks() below writing 2 subjects & marks into ThisComponent.Sheets(0).

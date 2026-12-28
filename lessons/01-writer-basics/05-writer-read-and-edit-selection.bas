@@ -23,3 +23,6 @@ Sub ReadAndEditSelection()
         MsgBox "Updated selected text: " & selectedText, 64, "Lesson 05"
     End If
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub ShoutSelectedText() below using getViewCursor() to convert selected text to UCase().

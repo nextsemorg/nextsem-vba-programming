@@ -20,3 +20,6 @@ Sub AddBookmarkAndHyperlink()
 
     MsgBox "Hyperlink and Bookmark 'SectionOne' added!", 64, "Lesson 21"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub AddMyLink() below inserting a clickable HyperLinkURL to https://nextsem.online.

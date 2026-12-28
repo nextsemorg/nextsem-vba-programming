@@ -25,3 +25,6 @@ Sub ReadParagraphByParagraph()
 
     MsgBox summary, 64, "Paragraph Reader (" & count & " found)"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub CountMyParagraphs() below using createEnumeration() loop to count paragraphs.

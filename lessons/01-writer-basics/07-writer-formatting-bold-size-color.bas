@@ -25,3 +25,6 @@ Sub FormatWriterText()
 
     MsgBox "Formatted heading and body text inserted!", 64, "Lesson 07"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub StyleHeadingBlue() below setting CharWeight=150, CharHeight=18, CharColor=RGB(0,102,204).

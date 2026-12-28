@@ -20,3 +20,10 @@ Sub ReadWriterText()
         MsgBox "Text inside Writer:" & Chr(10) & Chr(10) & allText, 64, "Read Writer"
     End If
 End Sub
+
+Sub CheckMyDoc()
+
+' === YOUR PRACTICE TASK ===
+' Write Sub CheckMyDoc() below: read ThisComponent.Text.String into myText,
+' if empty show 'Please write something first!', else show 'You wrote: ' & myText.
+Dim Odoc

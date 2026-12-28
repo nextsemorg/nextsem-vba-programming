@@ -39,3 +39,6 @@ Sub CreateAndFillWriterTable()
 
     MsgBox "4x3 Table created and filled in Writer!", 64, "Lesson 10"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub MakeStudentTable() below creating a 2x2 TextTable and filling cells A1, B1, A2, B2.

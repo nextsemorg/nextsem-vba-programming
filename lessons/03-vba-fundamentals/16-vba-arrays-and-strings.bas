@@ -17,3 +17,6 @@ Sub ArrayAndStringsDemo()
 
     MsgBox report, 64, "Arrays & Strings"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub GreetStudents() below looping over an Array of 3 names with UCase().

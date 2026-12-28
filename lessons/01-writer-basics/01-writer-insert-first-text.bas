@@ -16,5 +16,12 @@ Sub InsertFirstText()
     MsgBox "Text inserted into Writer!", 64, "Lesson 01"
 End Sub
 
+' my code
 
+Sub MyFirstWriterNote()
+Dim oDoc As Object
+oDoc = ThisComponent
+oDoc.text.String = "Welcome to Nextsem! My Name is Manoj."
+MsgBox "Done! My first macro worked!"
+End Sub
 

@@ -35,3 +35,6 @@ Sub FormatParagraphsAndPageBreak()
 
     MsgBox "Paragraphs formatted and Page 2 added!", 64, "Lesson 08"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub CenterTitleAndBreak() below setting ParaAdjust=3 (Center) and BreakType=4 (Page Break).

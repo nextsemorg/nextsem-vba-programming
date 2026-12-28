@@ -18,3 +18,6 @@ Sub GenerateCertificates()
 
     MsgBox "Generated 3 certificates in C:\NextSem\!", 64, "Lesson 23"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub MakeTwoCerts() below generating 2 personalized .odt files via storeToURL().

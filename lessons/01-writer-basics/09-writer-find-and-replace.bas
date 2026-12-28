@@ -26,3 +26,6 @@ Sub FindAndReplaceInWriter()
 
     MsgBox "Replaced " & totalReplaced & " occurrence(s).", 64, "Lesson 09"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub ReplaceWordInDoc() below using createReplaceDescriptor() and replaceAll().

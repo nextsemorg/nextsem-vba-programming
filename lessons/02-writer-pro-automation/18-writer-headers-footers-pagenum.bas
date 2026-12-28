@@ -23,3 +23,6 @@ Sub AddHeaderFooterPageNumber()
 
     MsgBox "Header, Footer & Page Number added!", 64, "Lesson 18"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub MyPageFooter() below enabling FooterIsOn and inserting PageNumber field.

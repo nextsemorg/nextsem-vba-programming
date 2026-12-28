@@ -23,3 +23,6 @@ Sub BatchStampFolder()
 
     MsgBox "All .odt files in folder updated!", 64, "Lesson 25"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub CountOdtInFolder() below looping over *.odt files with Dir().

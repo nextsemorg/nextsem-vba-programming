@@ -21,3 +21,6 @@ Sub InsertLinesAndParagraphs()
 
     MsgBox "Inserted multiple lines and paragraphs!", 64, "Lesson 04"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub WriteTwoParagraphs() below using Chr(10) and ControlCharacter.PARAGRAPH_BREAK.

@@ -25,3 +25,6 @@ Sub CalculateGrade()
             MsgBox "Result: " & grade, 48, "Result"
     End Select
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub GradeChecker() below using If/Else or Select Case to print Grade A/B/C.

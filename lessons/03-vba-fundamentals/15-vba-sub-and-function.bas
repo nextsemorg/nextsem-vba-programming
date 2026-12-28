@@ -22,3 +22,6 @@ Sub TestProcedures()
     MsgBox "Square of 9 = " & SquareNumber(num) & Chr(10) & _
            "After Swap: p = " & p & ", q = " & q, 64, "Sub & Function"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub TestSquare() and Function SquareNum(n As Integer) As Integer below.

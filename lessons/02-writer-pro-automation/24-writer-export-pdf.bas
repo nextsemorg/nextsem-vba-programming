@@ -13,3 +13,6 @@ Sub ExportWriterToPDF()
 
     MsgBox "Exported PDF to: " & pdfPath, 64, "Lesson 24"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub ExportMyPDF() below exporting the active Writer doc using writer_pdf_Export.

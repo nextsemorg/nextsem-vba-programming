@@ -16,3 +16,6 @@ Sub StudentDetails()
            "Percentage: " & percentage & "%" & Chr(10) & _
            "Passed: " & isPassed, 64, "Student Result"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub MyProfileBox() below using InputBox for name/marks and MsgBox to show result.

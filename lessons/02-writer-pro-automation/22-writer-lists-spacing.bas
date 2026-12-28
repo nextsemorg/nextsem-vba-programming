@@ -21,3 +21,6 @@ Sub CreateBulletList()
     oCursor.NumberingStyleName = ""
     MsgBox "Bullet list created!", 64, "Lesson 22"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub MyTodoBullets() below creating a 3-item bullet list using List 1.

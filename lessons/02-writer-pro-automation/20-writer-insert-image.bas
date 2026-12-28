@@ -21,3 +21,6 @@ Sub InsertWriterImage()
     oText.insertTextContent(oCursor, oGraphic, False)
     MsgBox "Image inserted into Writer!", 64, "Lesson 20"
 End Sub
+
+' === YOUR PRACTICE TASK ===
+' Write Sub AddMyLogo() below inserting a TextGraphicObject of size 3000x3000.
