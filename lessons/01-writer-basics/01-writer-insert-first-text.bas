@@ -2,17 +2,17 @@
 ' Steps: Open a blank Writer document -> Tools -> Macros -> Organize Macros -> Basic -> Edit -> Paste & Press F5
 
 Sub InsertFirstText()
-    ' Hold the currently open LibreOffice Writer document
+    ' [D] Dim - Prepare empty variable boxes
     Dim oDoc As Object
 
-    ' Connect oDoc to the active Writer window
+    ' [T] ThisComponent - Grab the active Writer document
     oDoc = ThisComponent
 
-    ' Put simple text directly into the document body
+    ' [C] Cursor - Not needed here because .Text.String writes directly to the body
+
+    ' [A] Action - Insert text into the document body and show MsgBox
     ' Note: Setting .Text.String replaces any existing text in the document
     oDoc.Text.String = "Hello BCA-2023! This is my first LibreOffice Writer macro."
-
-    ' Show a confirmation popup message box
     MsgBox "Text inserted into Writer!", 64, "Lesson 01"
 End Sub
 

@@ -2,18 +2,16 @@
 ' Steps: Type any sentence in Writer -> Run this macro (F5)
 
 Sub ReadWriterText()
-    ' Hold the active Writer document
-    Dim oDoc As Object
-    ' Store all text read from the document
-    Dim allText As String
+    ' [D] Dim - Prepare empty variable boxes on one line
+    Dim oDoc As Object, allText As String
 
-    ' Connect to the open Writer document
+    ' [T] ThisComponent - Grab the active Writer document
     oDoc = ThisComponent
 
-    ' Read the entire text of the document into a String variable
-    allText = oDoc.Text.String
+    ' [C] Cursor - Not needed here because .Text.String reads the entire body directly
 
-    ' Check if the document is empty or has text
+    ' [A] Action - Read the full text and show a popup (48 = Warning, 64 = Info)
+    allText = oDoc.Text.String
     If allText = "" Then
         MsgBox "The Writer document is currently empty!", 48, "Read Writer"
     Else

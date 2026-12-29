@@ -2,26 +2,20 @@
 ' Steps: Type a few words in Writer -> Run this macro (F5)
 
 Sub InsertAtStartAndEnd()
+    ' [D] Dim - Prepare empty variable boxes on one line
     Dim oDoc As Object, oText As Object, oCursor As Object
 
-    ' 1. Connect to the document and its main text area
+    ' [T] ThisComponent - Grab the active Writer document
     oDoc = ThisComponent
-    oText = oDoc.Text
 
-    ' 2. Create an invisible cursor so we can place text without erasing old text
+    ' [C] Cursor - Pick up your invisible writing pen
+    oText = oDoc.Text
     oCursor = oText.createTextCursor()
 
-    ' 3. Move cursor to the very TOP (Start)
-    '    False = move the cursor only without selecting text (True selects text like Shift+Home)
+    ' [A] Action - Move to Start (False = move without selecting), insert header, move to End, insert footer
     oCursor.gotoStart(False)
-
-    '    insertString(cursorPosition, textToInsert, keepSelected)
-    '    - oCursor = insert at this cursor position
-    '    - & Chr(10) = add a New Line (Enter) after the text
-    '    - False = do not keep the inserted text selected
     oText.insertString(oCursor, "=== START OF DOCUMENT ===" & Chr(10), False)
 
-    ' 4. Move cursor to the very BOTTOM (End) (False = move without selecting) and insert footer
     oCursor.gotoEnd(False)
     oText.insertString(oCursor, Chr(10) & "=== END OF DOCUMENT ===", False)
 

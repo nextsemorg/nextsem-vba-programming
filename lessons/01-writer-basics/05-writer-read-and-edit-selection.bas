@@ -2,25 +2,21 @@
 ' Steps: Type a sentence in Writer -> Highlight one word -> Run this macro (F5)
 
 Sub ReadAndEditSelection()
-    ' Tip: Declare all variables on a single line with As Type for each one
+    ' [D] Dim - Prepare empty variable boxes on one line
     Dim oDoc As Object, oViewCursor As Object, selectedText As String
 
-    ' 1. Connect to the active Writer document
+    ' [T] ThisComponent - Grab the active Writer document
     oDoc = ThisComponent
 
-    ' 2. CurrentController = visible Writer window; getViewCursor() = text currently selected by the user
+    ' [C] Cursor - Grab the user's visible cursor / highlighted selection on screen
     oViewCursor = oDoc.CurrentController.getViewCursor()
 
-    ' 3. getString() = read the highlighted/selected text into selectedText
+    ' [A] Action - Read selected text, convert to UPPERCASE if selected, or insert text at cursor, then show MsgBox
     selectedText = oViewCursor.getString()
-
     If selectedText = "" Then
-        ' If nothing is selected (""), insert "[Inserted Here] " at the blinking cursor
         oViewCursor.setString("[Inserted Here] ")
         MsgBox "No text was selected, so text was inserted at the cursor.", 64, "Lesson 05"
     Else
-        ' UCase(text) = converts all letters to CAPITAL LETTERS (UPPERCASE)
-        ' setString(...) = replaces only the selected text (the rest of the document stays safe!)
         oViewCursor.setString("[" & UCase(selectedText) & "]")
         MsgBox "Updated selected text: " & selectedText, 64, "Lesson 05"
     End If
