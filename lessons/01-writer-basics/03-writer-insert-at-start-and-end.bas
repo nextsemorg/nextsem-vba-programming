@@ -24,22 +24,26 @@ End Sub
 
 ' === YOUR PRACTICE TASK ===
 ' Write Sub AddHeaderFooterNote() below using createTextCursor(), gotoStart(False), gotoEnd(False) & insertString().
-Sub AddheaderFooterNote()
-Dim oDoc As Object, oText As Object, oCursor As Object
- 
- oDoc = thisComponent
- oText = oDoc.Text
- oCursor = oText.createTextCursor()
+Sub AddHeaderFooterNote()
+    ' [D] Dim
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
- oCursor.gotoStart(false)
- oText.insertString(oCursor , "=== this is my header note ===" & Chr(10) , false)
+    ' [T] ThisComponent
+    oDoc = ThisComponent
 
- oCursor.gotoEnd(false)
- oText.insertString(oCursor , Chr(10) & "=== this is end of my footer note ===" , false)
+    ' [C] Cursor
+    oText = oDoc.Text
+    oCursor = oText.createTextCursor()
 
- MsgBox "Added header and footer note without erasing existing text!" , 64, lesson3
+    ' [A] Action
+    oCursor.gotoStart(False)
+    oText.insertString(oCursor, "=== this is my header note ===" & Chr(10), False)
 
- End Sub
+    oCursor.gotoEnd(False)
+    oText.insertString(oCursor, Chr(10) & "=== this is end of my footer note ===", False)
+
+    MsgBox "Added header and footer note without erasing existing text!", 64, "Practice Lesson 03"
+End Sub
 
 
 

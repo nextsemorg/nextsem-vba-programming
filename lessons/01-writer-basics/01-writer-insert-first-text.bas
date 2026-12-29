@@ -16,12 +16,17 @@ Sub InsertFirstText()
     MsgBox "Text inserted into Writer!", 64, "Lesson 01"
 End Sub
 
-' my code
-
+' === YOUR PRACTICE TASK ===
+' Write Sub MyFirstWriterNote() below to insert your own welcome note in Writer.
 Sub MyFirstWriterNote()
-Dim oDoc As Object
-oDoc = ThisComponent
-oDoc.text.String = "Welcome to Nextsem! My Name is Manoj."
-MsgBox "Done! My first macro worked!"
+    ' [D] Dim
+    Dim oDoc As Object
+
+    ' [T] ThisComponent
+    oDoc = ThisComponent
+
+    ' [A] Action
+    oDoc.Text.String = "Welcome to Nextsem! My Name is Manoj."
+    MsgBox "Done! My first macro worked!", 64, "Practice Lesson 01"
 End Sub
 

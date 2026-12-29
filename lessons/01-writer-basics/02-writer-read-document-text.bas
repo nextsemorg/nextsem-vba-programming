@@ -19,18 +19,21 @@ Sub ReadWriterText()
     End If
 End Sub
 
-Sub CheckMyDoc()
-
 ' === YOUR PRACTICE TASK ===
 ' Write Sub CheckMyDoc() below: read ThisComponent.Text.String into myText,
 ' if empty show 'Please write something first!', else show 'You wrote: ' & myText.
-Dim oDoc As Object
-oDoc = ThisComponent
-Dim myText As String
-myText = oDoc.text.String
-If myText = "" Then
-MsgBox "Please write something first!"
-Else
-MsgBox "You wrote: " & myText
-End If
+Sub CheckMyDoc()
+    ' [D] Dim
+    Dim oDoc As Object, myText As String
+
+    ' [T] ThisComponent
+    oDoc = ThisComponent
+
+    ' [A] Action
+    myText = oDoc.Text.String
+    If myText = "" Then
+        MsgBox "Please write something first!", 48, "Practice Lesson 02"
+    Else
+        MsgBox "You wrote: " & myText, 64, "Practice Lesson 02"
+    End If
 End Sub

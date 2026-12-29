@@ -24,18 +24,24 @@ End Sub
 
 ' === YOUR PRACTICE TASK ===
 ' Write Sub WriteTwoParagraphs() below using Chr(10) and ControlCharacter.PARAGRAPH_BREAK.
-Sub WritetwoParagraphs()
-Dim oDoc As Object , Otext As Object , oCusror As Object
-oDoc = ThisComponent
-otext = oDoc.Text
-oCursor =otext.createtextCursor()
+Sub WriteTwoParagraphs()
+    ' [D] Dim
+    Dim oDoc As Object, oText As Object, oCursor As Object
 
-oCursor.gotoEnd(false)
-oText.insertString(oCursor , "paragraph-1 line 1 started here " & Chr(10) , false)
-otext.insertString(oCursor , "line 2 of paragraph  1 inserted " & Chr(10) , false)
+    ' [T] ThisComponent
+    oDoc = ThisComponent
 
-oText.insertControlCharacter(oCursor , com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK , false)
-oText.insertString(oCursor , "paragraph 2 line 1 inserted here after paragraph break " & Chr(10) , false)
+    ' [C] Cursor
+    oText = oDoc.Text
+    oCursor = oText.createTextCursor()
 
-MsgBox "Inserted two paragraphs with multiple lines!" , 64 , "practice lesson 4 completed"
+    ' [A] Action
+    oCursor.gotoEnd(False)
+    oText.insertString(oCursor, "paragraph-1 line 1 started here " & Chr(10), False)
+    oText.insertString(oCursor, "line 2 of paragraph 1 inserted " & Chr(10), False)
+
+    oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)
+    oText.insertString(oCursor, "paragraph 2 line 1 inserted here after paragraph break " & Chr(10), False)
+
+    MsgBox "Inserted two paragraphs with multiple lines!", 64, "practice lesson 4 completed"
 End Sub

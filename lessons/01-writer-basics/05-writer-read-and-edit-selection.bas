@@ -25,18 +25,21 @@ End Sub
 ' === YOUR PRACTICE TASK ===
 ' Write Sub ShoutSelectedText() below using getViewCursor() to convert selected text to UCase().
 Sub ShoutSelectedText()
-Dim oDoc As Object , oViewCursor As Object , selectedText As String
+    ' [D] Dim
+    Dim oDoc As Object, oViewCursor As Object, selectedText As String
 
-oDoc = thisComponent
-oViewCursor = oDoc.CurrentController.getViewCursor()
+    ' [T] ThisComponent
+    oDoc = ThisComponent
 
-selectedText = oViewCursor.getString()
+    ' [C] Cursor
+    oViewCursor = oDoc.CurrentController.getViewCursor()
 
-if selectedText = "" Then 
-oViewCursor.setString("Nothing was selected to shout!")
-
-else
-oViewCursor.setString("[" & UCase(selectedText) & "]")
-MsgBox "Shouted seleted texT: " & selectedText , 64 , "lesson 05 completed"
-End If
+    ' [A] Action
+    selectedText = oViewCursor.getString()
+    If selectedText = "" Then
+        oViewCursor.setString("Nothing was selected to shout!")
+    Else
+        oViewCursor.setString("[" & UCase(selectedText) & "]")
+        MsgBox "Shouted selected text: " & selectedText, 64, "lesson 05 completed"
+    End If
 End Sub
