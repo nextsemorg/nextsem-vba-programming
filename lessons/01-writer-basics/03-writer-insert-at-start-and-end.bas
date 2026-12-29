@@ -12,16 +12,16 @@ Sub InsertAtStartAndEnd()
     oCursor = oText.createTextCursor()
 
     ' 3. Move cursor to the very TOP (Start)
-    '    False = sirf cursor move karo, text select/highlight mat karo (True = Shift+Home ki tarah select karega)
+    '    False = move the cursor only without selecting text (True selects text like Shift+Home)
     oCursor.gotoStart(False)
 
-    '    insertString(KahanDalnaHai, KyaDalnaHai, SelectRakhnaHaiYaNahi)
-    '    - oCursor = cursor ki jagah par daalo
-    '    - & Chr(10) = text ke baad ek New Line (Enter) jodo
-    '    - False = insert karne ke baad text ko selected mat rakho
+    '    insertString(cursorPosition, textToInsert, keepSelected)
+    '    - oCursor = insert at this cursor position
+    '    - & Chr(10) = add a New Line (Enter) after the text
+    '    - False = do not keep the inserted text selected
     oText.insertString(oCursor, "=== START OF DOCUMENT ===" & Chr(10), False)
 
-    ' 4. Move cursor to the very BOTTOM (End) (False = bina select kiye move) and insert footer
+    ' 4. Move cursor to the very BOTTOM (End) (False = move without selecting) and insert footer
     oCursor.gotoEnd(False)
     oText.insertString(oCursor, Chr(10) & "=== END OF DOCUMENT ===", False)
 

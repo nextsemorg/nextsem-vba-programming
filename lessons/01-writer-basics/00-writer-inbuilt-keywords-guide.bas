@@ -43,8 +43,8 @@
 ' 5. COMMON INBUILT BASIC KEYWORDS
 ' ------------------------------------------------------------------------------
 ' Sub ... End Sub                -> Defines a runnable macro procedure
-' Dim a As Object, b As Object  -> Har variable ke saath As Type likhna zaroori hai!
-'                                  (Sirf end mein As Object likhne par pehle variables Variant ban jate hain)
+' Dim a As Object, b As Object  -> Always write As Type for every variable!
+'                                  (If you only write it at the end, earlier variables become Variant)
 ' MsgBox "text", 64, "title"     -> Shows a popup message box (64 = Info icon)
 ' InputBox("prompt", "title")    -> Asks the user for input text
 ' UCase(s) / LCase(s) / Trim(s)  -> Uppercase / Lowercase / Remove extra spaces
